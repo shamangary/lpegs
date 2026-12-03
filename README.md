@@ -78,6 +78,12 @@ python visualize.py frames/camera_a frames/camera_b --head relu --fps 15 --outpu
 
 Use `--head sigmoid` or `--head additive` for another head, or omit `--head` to show all three. Add `--high-contrast` for stronger color separation.
 
+### ReLU token responses during pouring
+
+[![Head and wrist views of three robot pours beside their LPEGS ReLU token responses](media/pour-three-cases-token-response.gif)](media/pour-three-cases-token-response.mp4?raw=1)
+
+The close-up pairs the stream at the cup rim with the corresponding spatial tokens. All three episodes use the same color scale and a five-frame median to reduce flicker. [Full-resolution video (21 seconds)](media/pour-three-cases-token-response.mp4?raw=1) · [RoboCOIN recordings](https://huggingface.co/datasets/RoboCOIN/Agilex_Cobot_Magic_pour_water_bottle_cup_cup)
+
 ## Real-robot ranking examples
 
 ![DROID and RH20T queries alongside three candidates ordered by measured LPEGS score](example/real-robot-rankings.jpg)
