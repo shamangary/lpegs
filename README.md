@@ -54,6 +54,12 @@ hf download facebook/VGGT-Omega vggt_omega_1b_512.pt --revision ba9db085d6b7349b
 
 ## Visualize token responses
 
+In this DROID recording, a robot lifts and releases a towel. Watch the two camera views alongside the sigmoid, additive, and ReLU responses. Each column updates from the same frame pair.
+
+![Animated comparison of two camera views and three LPEGS heads as a robot handles a towel](example/droid-towel-responses.gif)
+
+[Open the full-resolution video (MP4)](example/droid-towel-responses.mp4?raw=1)
+
 Run the same two DROID images through all three heads and save the comparison:
 
 ```sh
