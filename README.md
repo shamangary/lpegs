@@ -52,6 +52,26 @@ hf download facebook/VGGT-Omega vggt_omega_1b_512.pt --revision ba9db085d6b7349b
 
 </details>
 
+## Visualize token responses
+
+Run the same two DROID images through all three heads and save the comparison:
+
+```sh
+python visualize.py example/droid/query.png example/droid/gallery/synchronized.png --output responses.png
+```
+
+![Two DROID camera views with spatial overlays and register responses for the sigmoid, additive, and ReLU heads](example/droid-responses.jpg)
+
+Each column shows one head’s pair similarity, its spatial response over each camera image, and its 16 register responses per view. The 4 × 4 register grids show token slots in sequence order. ReLU and sigmoid show mean gate weights across channels and blocks. Additive shows the update norm divided by the input norm, averaged across blocks. The legend beneath each head gives its color thresholds. The color bins stay fixed throughout a video.
+
+To reproduce the ReLU view from the [project video](https://shamangary.github.io/lpegs/#tokens) on your own video, pass two folders of synchronized frames with matching, zero-padded filenames (such as `0001.png` in both). Set `--fps` to the recording rate. This mode requires FFmpeg with H.264 encoding.
+
+```sh
+python visualize.py frames/camera_a frames/camera_b --head relu --fps 15 --output responses.mp4
+```
+
+Use `--head sigmoid` or `--head additive` to see either head alone, or omit `--head` for the side-by-side comparison. Each frame pair runs through VGGT-Ω once.
+
 ## Real-robot ranking examples
 
 ![DROID and RH20T queries alongside three candidates ordered by measured LPEGS score](example/real-robot-rankings.jpg)

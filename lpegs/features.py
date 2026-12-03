@@ -79,6 +79,9 @@ class AspectImages:
 
     def extract(self, paths, dataset=None, short_side=512):
         pixels, weights, _ = preprocess(paths, dataset, short_side)
+        return self.extract_preprocessed(pixels, weights)
+
+    def extract_preprocessed(self, pixels, weights):
         with torch.no_grad():
             with torch.autocast(
                 "cuda",
