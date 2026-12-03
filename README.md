@@ -32,12 +32,32 @@ The [private Hugging Face dataset](https://huggingface.co/datasets/shamangary/lp
 | RoboLight | 40,000 | 8,000 |
 | **Total** | **110,000** | **22,000** |
 
+Each row shows a query, a positive target, and a negative target from one source. The labels identify the dataset and whether the examples vary in appearance, viewpoint, or both.
+
+**Training examples**
+
+![Training triplets from ManiSkill-GC, CARLA, Virtual KITTI 2, and RoboLight](example/dataset/train.jpg)
+
+**Validation examples**
+
+![Held-out validation triplets from the same four sources](example/dataset/validation.jpg)
+
 **Real-robot retrieval tests.** Each query is compared with 100 candidates. Images can appear in more than one pair.
 
 | Test gallery | Episodes | Images | Queries | Query–candidate pairs |
 | --- | ---: | ---: | ---: | ---: |
 | DROID | 130 | 3,900 | 1,300 | 130,000 |
 | RH20T | 140 | 4,060 | 1,260 | 126,000 |
+
+Each test row shows a query from one camera, its synchronized match from a second camera, and a time-shifted frame from that second camera.
+
+**DROID test examples**
+
+![Cross-camera retrieval examples from three DROID labs](example/dataset/droid.jpg)
+
+**RH20T test examples**
+
+![Cross-camera retrieval examples from three RH20T configurations](example/dataset/rh20t.jpg)
 
 ### RoboLight reconstruction — unfinished
 
