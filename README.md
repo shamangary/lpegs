@@ -22,15 +22,15 @@ The [private Hugging Face dataset](https://huggingface.co/datasets/shamangary/lp
 
 **RoboLight reconstruction is unfinished.** The train and validation pair lists and checksums are available. Reproducing the exact processed frames from the original recordings is still pending. [Current preparation instructions](#robolight-reconstruction--unfinished)
 
-**Source training and validation.** Counts are labeled image pairs.
+**Source training and validation.** The paper uses **110,000 labeled training pairs** and **22,000 labeled validation pairs**. Each pair is one manifest row with two image paths. The unique-frame columns count each distinct path once within its split, even when several pairs reuse it. RoboLight counts include the external frames its manifests reference.
 
-| Source | Training pairs | Validation pairs |
-| --- | ---: | ---: |
-| ManiSkill-GC | 40,000 | 8,000 |
-| CARLA | 10,000 | 2,000 |
-| Virtual KITTI 2 | 20,000 | 4,000 |
-| RoboLight | 40,000 | 8,000 |
-| **Total** | **110,000** | **22,000** |
+| Source | Train pairs | Unique train frames | Validation pairs | Unique validation frames |
+| --- | ---: | ---: | ---: | ---: |
+| ManiSkill-GC | 40,000 | 45,281 | 8,000 | 12,000 |
+| CARLA / LAIA | 10,000 | 8,875 | 2,000 | 1,981 |
+| Virtual KITTI 2 | 20,000 | 8,149 | 4,000 | 1,718 |
+| RoboLight | 40,000 | 55,612 | 8,000 | 10,758 |
+| **Total** | **110,000** | **117,917** | **22,000** | **26,457** |
 
 Each row shows a query, a positive target, and a negative target from one source. The labels identify the dataset and whether the examples vary in appearance, viewpoint, or both.
 
