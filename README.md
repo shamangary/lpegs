@@ -54,7 +54,7 @@ hf download facebook/VGGT-Omega vggt_omega_1b_512.pt --revision ba9db085d6b7349b
 
 ## Visualize token responses
 
-In this DROID recording, a robot lifts and releases a towel. Watch the two camera views alongside the sigmoid, additive, and ReLU responses. Each column updates from the same frame pair.
+In this DROID recording, a robot lifts and releases a towel. Watch the two camera views alongside the sigmoid, additive, and ReLU responses. With `--high-contrast`, low responses appear dark purple and the strongest responses appear pale yellow. Each head keeps its own fixed thresholds throughout the clip.
 
 ![Animated comparison of two camera views and three LPEGS heads as a robot handles a towel](example/droid-towel-responses.gif)
 
@@ -68,15 +68,15 @@ python visualize.py example/droid/query.png example/droid/gallery/synchronized.p
 
 ![Two DROID camera views with spatial overlays and register responses for the sigmoid, additive, and ReLU heads](example/droid-responses.jpg)
 
-Each column shows one head’s pair similarity, its spatial response over each camera image, and its 16 register responses per view. The 4 × 4 register grids show token slots in sequence order. ReLU and sigmoid show mean gate weights across channels and blocks. Additive shows the update norm divided by the input norm, averaged across blocks. The legend beneath each head gives its color thresholds. The color bins stay fixed throughout a video.
+Each column shows one head’s pair similarity, its spatial response over each camera image, and its 16 register responses per view. The 4 × 4 register grids show token slots in sequence order. ReLU and sigmoid show mean gate weights across channels and blocks. Additive shows the update norm divided by the input norm, averaged across blocks. The legend beneath each head gives its color thresholds. Add `--high-contrast` to the image command for the same stronger colors as the video.
 
-To reproduce the ReLU view from the [project video](https://shamangary.github.io/lpegs/#tokens) on your own video, pass two folders of synchronized frames with matching, zero-padded filenames (such as `0001.png` in both). Set `--fps` to the recording rate. This mode requires FFmpeg with H.264 encoding.
+To make the three-head video above with your own footage, pass two folders of synchronized frames with matching, zero-padded filenames (such as `0001.png` in both). Set `--fps` to the recording rate. This mode requires FFmpeg with H.264 encoding.
 
 ```sh
-python visualize.py frames/camera_a frames/camera_b --head relu --fps 15 --output responses.mp4
+python visualize.py frames/camera_a frames/camera_b --high-contrast --fps 15 --output responses.mp4
 ```
 
-Use `--head sigmoid` or `--head additive` to see either head alone, or omit `--head` for the side-by-side comparison. Each frame pair runs through VGGT-Ω once.
+Add `--head relu` for the ReLU view from the [project video](https://shamangary.github.io/lpegs/#tokens), or choose `--head sigmoid` or `--head additive`. Each frame pair runs through VGGT-Ω once.
 
 ## Real-robot ranking examples
 

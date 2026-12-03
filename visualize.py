@@ -17,6 +17,9 @@ from lpegs.inference import PairScorer
 
 COLORS = np.array([[0, 0, 0], [36, 86, 207], [241, 138, 44], [229, 43, 50], [146, 0, 20]])
 ALPHA = np.array([0.54, 0.42, 0.30, 0.48, 0.60])
+HIGH_CONTRAST_COLORS = np.array(
+    [[8, 3, 22], [83, 18, 130], [194, 52, 94], [255, 143, 34], [255, 248, 132]]
+)
 THRESHOLDS = {"relu": (0.5, 1, 1.5, 3), "sigmoid": (0.2, 0.4, 0.6, 0.8), "additive": (1, 3, 10, 30)}
 RESAMPLE = getattr(Image, "Resampling", Image)
 
@@ -45,7 +48,8 @@ def font(size):
 
 
 @torch.inference_mode()
-def panel(scorer, pair):
+def panel(scorer, pair, high_contrast=False):
+    colors = HIGH_CONTRAST_COLORS if high_contrast else COLORS
     pixels, weights, sizes = preprocess(pair)
     height, width = pixels.shape[-2:]
     tokens, mask = scorer.images.extract_preprocessed(pixels, weights)
@@ -82,20 +86,20 @@ def panel(scorer, pair):
             grid = Image.fromarray(patches).resize((width, height), RESAMPLE.NEAREST)
             grid = grid.crop(boxes[view]).resize(rgb.size, RESAMPLE.NEAREST)
             bins = np.digitize(grid, limits)
-            alpha = ALPHA[bins, None]
+            alpha = 0.88 if high_contrast else ALPHA[bins, None]
             overlay = Image.fromarray(
-                np.uint8(np.asarray(rgb) * (1 - alpha) + COLORS[bins] * alpha)
+                np.uint8(np.asarray(rgb) * (1 - alpha) + colors[bins] * alpha)
             )
             canvas.paste(
                 overlay,
                 (x + (tile[0] - rgb.width) // 2, 45 + view * 170 + (tile[1] - rgb.height) // 2),
             )
             slots = np.digitize(maps[view, -16:].reshape(4, 4), limits)
-            reg = Image.fromarray(COLORS[slots].astype("uint8")).resize((84, 84), RESAMPLE.NEAREST)
+            reg = Image.fromarray(colors[slots].astype("uint8")).resize((84, 84), RESAMPLE.NEAREST)
             canvas.paste(reg, (x + 20 + view * 138, 391))
         for i, label in enumerate([f"<{limits[0]:g}", *(f"{v:g}+" for v in limits)]):
             dx = x + 53 * i
-            draw.rectangle((dx, 494, dx + 15, 508), fill=tuple(COLORS[i]))
+            draw.rectangle((dx, 494, dx + 15, 508), fill=tuple(colors[i]))
             draw.text((dx + 18, 492), label, font=font(13), fill="white")
     return canvas
 
@@ -114,7 +118,7 @@ def frame_pairs(a, b):
     return [(a / name, b / name) for name in sorted(names)]
 
 
-def write_movie(scorer, pairs, fps, output):
+def write_movie(scorer, pairs, fps, output, high_contrast=False):
     # Publish only a complete encode, including when a later image fails to decode.
     with tempfile.TemporaryDirectory(dir=output.parent) as tmp:
         movie = Path(tmp) / "responses.mp4"
@@ -143,7 +147,7 @@ def write_movie(scorer, pairs, fps, output):
         ]
         with subprocess.Popen(command, stdin=subprocess.PIPE) as encoder:
             for pair in pairs:
-                panel(scorer, pair).save(encoder.stdin, format="PNG")
+                panel(scorer, pair, high_contrast).save(encoder.stdin, format="PNG")
             encoder.stdin.close()
             if encoder.wait():
                 raise RuntimeError("FFmpeg could not encode the response video.")
@@ -155,6 +159,11 @@ if __name__ == "__main__":
     parser.add_argument("view_a", type=Path)
     parser.add_argument("view_b", type=Path)
     parser.add_argument("--head", choices=("all", *HEADS), default="all")
+    parser.add_argument(
+        "--high-contrast",
+        action="store_true",
+        help="Use stronger response colors with brighter high values and more opaque overlays.",
+    )
     parser.add_argument("--device", help="Default: CUDA when available, otherwise CPU")
     parser.add_argument("--output", type=Path, help="PNG for two images, MP4 for two frame folders")
     parser.add_argument(
@@ -176,7 +185,7 @@ if __name__ == "__main__":
     pairs = frame_pairs(*pair) if movie else [pair]
     scorer = PairScorer(head=args.head, device=args.device)
     if movie:
-        write_movie(scorer, pairs, args.fps, output)
+        write_movie(scorer, pairs, args.fps, output, args.high_contrast)
     else:
-        panel(scorer, pair).save(output)
+        panel(scorer, pair, args.high_contrast).save(output)
     print(output)
