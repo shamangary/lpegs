@@ -4,7 +4,7 @@
 
 **[Paper (arXiv)](https://arxiv.org/abs/2612.03699) | [Project Page](https://shamangary.github.io/lpegs/) | [Model Weights](weights/) | [Ranking Example](#rank-the-example-gallery)**
 
-Rank images by cross-view robot state similarity. The included example uses one query and four candidates from our rendered warehouse simulation. The candidates share a camera viewpoint and show either the synchronized state or a state 5, 10, or 15 seconds later.
+LPEGS ranks images by cross-view robot state similarity. The release includes the robot-arms and warehouse simulations from the multi-agent demo, with synchronized and time-shifted states viewed from different cameras.
 
 ## Installation
 
@@ -27,6 +27,17 @@ export LPEGS_VGGT_CHECKPOINT="$PWD/backbone/vggt_omega_1b_512.pt"
 ```
 
 ## Rank the example gallery
+
+Each simulation includes 6 query phases, 49 candidate camera views, and 4 lighting settings (neutral, spotlight, warm, and night). Each query has four candidates from the selected camera: the synchronized state and states 5, 10, and 15 seconds later. The eight [simulation archives](example/simulations/) contain the original JPEGs, camera and phase metadata, and recorded scores for all 2,352 galleries.
+
+To inspect a recorded ranking using only Python, then recompute it with the model installed:
+
+```sh
+python rank_simulation.py --scene robot-arms --lighting night --phase 2 --camera az3_el1 --reference
+python rank_simulation.py --scene robot-arms --lighting night --phase 2 --camera az3_el1
+```
+
+Choose phase 0–5 and a camera from the 12 azimuths (0–11) and four elevations (0–3), or use the overhead camera `az0_el4`. For the standalone four-image warehouse example (neutral lighting, phase 0, camera `az2_el1`), run:
 
 ```sh
 python rank.py
