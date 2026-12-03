@@ -4,7 +4,7 @@
 
 **[Paper (arXiv)](https://arxiv.org/abs/2612.03699) | [Project Page](https://shamangary.github.io/lpegs/) | [Dataset (private preview)](https://huggingface.co/datasets/shamangary/lpegs) | [Model Weights](weights/) | [Ranking examples](#real-robot-ranking-examples)**
 
-LPEGS ranks candidate images by how closely their robot state matches a query from another camera. It runs each pair through frozen VGGT-Ω and averages the scores from the three [included heads](weights/).
+LPEGS ranks candidate images by how closely their robot state matches a query from another camera. It uses frozen VGGT-Ω with the [trained LPEGS heads](weights/).
 
 ## Quick start
 
@@ -13,6 +13,16 @@ From the repository root, run the DROID example:
 ```sh
 python rank.py --example droid
 ```
+
+**Default inference (`--head ensemble`).** For each query–candidate pair, VGGT-Ω runs once. The sigmoid, additive, and ReLU heads each score the same features. The ranking score is the arithmetic mean of their three output probabilities. The example rankings below use this mode.
+
+**Single-head inference.** Add `--head sigmoid`, `--head additive`, or `--head relu` to load and score with just that head. For example:
+
+```sh
+python rank.py --example rh20t --head relu
+```
+
+The same flag works with your own gallery and with live simulation inference. Simulation playback (`--reference`) shows recorded ensemble scores.
 
 With a working VGGT-Ω environment, all you need is the backbone checkpoint at `backbone/vggt_omega_1b_512.pt`. The script loads the trained heads automatically. For a checkpoint elsewhere, set `LPEGS_VGGT_CHECKPOINT`. If you use an uninstalled VGGT-Ω checkout, set `LPEGS_VGGT_SOURCE` to its directory.
 

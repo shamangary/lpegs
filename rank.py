@@ -4,6 +4,7 @@ from pathlib import Path
 
 import torch
 
+from head_selection import HEADS, add_head_argument
 from lpegs.features import AspectImages
 from lpegs.model import load_model
 
@@ -11,11 +12,14 @@ ROOT = Path(__file__).resolve().parent
 
 
 @torch.inference_mode()
-def rank(query, candidates, weights, device):
+def rank(query, candidates, weights, device, head="ensemble"):
+    if head not in ("ensemble", *HEADS):
+        raise ValueError(f"Unknown head: {head}")
+    names = HEADS if head == "ensemble" else (head,)
     images = AspectImages(device)
     images.gpu_resident = True
     models = [load_model(weights / f"{name}.pt", device)
-              for name in ("sigmoid", "additive", "relu")]
+              for name in names]
     scores = []
     for candidate in candidates:
         features = images.get([query, candidate])
@@ -31,6 +35,7 @@ if __name__ == "__main__":
     parser.add_argument("--gallery", type=Path)
     parser.add_argument("--weights", type=Path, default=ROOT / "weights")
     parser.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
+    add_head_argument(parser)
     args = parser.parse_args()
     example = ROOT / "example"
     if args.example != "warehouse":
@@ -41,5 +46,5 @@ if __name__ == "__main__":
                         if p.is_file() and p.suffix.lower() in {".jpg", ".jpeg", ".png"})
     if not candidates:
         parser.error("Gallery must contain JPEG or PNG images")
-    for candidate, score in rank(query, candidates, args.weights, args.device):
+    for candidate, score in rank(query, candidates, args.weights, args.device, args.head):
         print(f"{score:.6f}  {candidate.name}")
