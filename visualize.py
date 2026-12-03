@@ -15,12 +15,29 @@ from head_selection import HEADS
 from lpegs.features import preprocess
 from lpegs.inference import PairScorer
 
-COLORS = np.array([[0, 0, 0], [36, 86, 207], [241, 138, 44], [229, 43, 50], [146, 0, 20]])
-ALPHA = np.array([0.54, 0.42, 0.30, 0.48, 0.60])
-HIGH_CONTRAST_COLORS = np.array(
-    [[8, 3, 22], [83, 18, 130], [194, 52, 94], [255, 143, 34], [255, 248, 132]]
+# Fixed scales keep the same response the same color in both views and every frame.
+RESPONSE_MAX = {"relu": 6, "sigmoid": 1, "additive": 30}
+# Sampled inferno anchors, interpolated without a plotting-library dependency.
+ANCHORS = np.array(
+    [
+        [0, 0, 4],
+        [31, 12, 72],
+        [85, 15, 109],
+        [136, 34, 106],
+        [186, 54, 85],
+        [227, 89, 51],
+        [249, 140, 10],
+        [249, 201, 50],
+        [252, 255, 164],
+    ]
 )
-THRESHOLDS = {"relu": (0.5, 1, 1.5, 3), "sigmoid": (0.2, 0.4, 0.6, 0.8), "additive": (1, 3, 10, 30)}
+RAMP = (
+    np.stack(
+        [np.interp(np.linspace(0, 8, 256), np.arange(9), channel) for channel in ANCHORS.T], axis=1
+    )
+    .round()
+    .astype("uint8")
+)
 RESAMPLE = getattr(Image, "Resampling", Image)
 
 
@@ -49,58 +66,64 @@ def font(size):
 
 @torch.inference_mode()
 def panel(scorer, pair, high_contrast=False):
-    colors = HIGH_CONTRAST_COLORS if high_contrast else COLORS
     pixels, weights, sizes = preprocess(pair)
     height, width = pixels.shape[-2:]
     tokens, mask = scorer.images.extract_preprocessed(pixels, weights)
+    # Spatial tokens have image coordinates. The final 16 register tokens do not.
+    spatial = tokens[:, :, : mask.shape[-1]]
+    cell = 400 if len(scorer.models) == 1 else 320
+    tile = (cell - 8, round((cell - 8) * 9 / 16))
     columns = len(scorer.models) + 1
-    tile = (272, 164)
-    canvas = Image.new("RGB", (columns * 280, 536), "#152329")
+    canvas = Image.new("RGB", (columns * cell, 2 * (tile[1] + 4) + 82), "#151d24")
     draw = ImageDraw.Draw(canvas)
-    draw.text((8, 8), "Camera input", font=font(19), fill="white")
+    draw.text((8, 8), "Camera input", font=font(20), fill="white")
     views = []
-    boxes = []
-    for view, (iw, ih) in enumerate(sizes):
-        left, top = (width - iw) // 2, (height - ih) // 2
-        boxes.append((left, top, left + iw, top + ih))
-        with Image.open(pair[view]) as image:
-            views.append(ImageOps.contain(image.convert("RGB"), tile, RESAMPLE.LANCZOS))
-        rgb = views[-1]
-        canvas.paste(
-            rgb, (4 + (tile[0] - rgb.width) // 2, 45 + view * 170 + (tile[1] - rgb.height) // 2)
-        )
-        y = 45 + view * 170 + (tile[1] - rgb.height) // 2
-        draw.rectangle((6, y + 2, 65, y + 24), fill="#152329")
-        draw.text((10, y + 3), ("View A", "View B")[view], font=font(15), fill="white")
-    draw.text((8, 394), "Register slots (4 x 4)", font=font(17), fill="white")
-    draw.text((8, 425), "View A  /  View B", font=font(16), fill="white")
+    for view, path in enumerate(pair):
+        with Image.open(path) as image:
+            rgb = ImageOps.contain(image.convert("RGB"), tile, RESAMPLE.LANCZOS)
+        x = (cell - rgb.width) // 2
+        y = 40 + view * (tile[1] + 4) + (tile[1] - rgb.height) // 2
+        views.append((x, y, rgb.size))
+        canvas.paste(rgb, (x, y))
+        draw.rectangle((x + 4, y + 4, x + 67, y + 26), fill="#151d24")
+        draw.text((x + 8, y + 4), ("View A", "View B")[view], font=font(16), fill="white")
     for col, (name, model) in enumerate(scorer.models.items(), start=1):
-        x = col * 280 + 4
+        left = col * cell
         score = model([(tokens, mask)])[0].sigmoid().item()
         label = "ReLU" if name == "relu" else name.capitalize()
-        draw.text((x, 8), f"{label}   {score:.3f}", font=font(19), fill="white")
-        maps = responses(model, name, tokens)
-        limits = THRESHOLDS[name]
-        for view, rgb in enumerate(views):
-            patches = maps[view, :-16].reshape(height // 16, width // 16)
-            grid = Image.fromarray(patches).resize((width, height), RESAMPLE.NEAREST)
-            grid = grid.crop(boxes[view]).resize(rgb.size, RESAMPLE.NEAREST)
-            bins = np.digitize(grid, limits)
-            alpha = 0.88 if high_contrast else ALPHA[bins, None]
-            overlay = Image.fromarray(
-                np.uint8(np.asarray(rgb) * (1 - alpha) + colors[bins] * alpha)
+        draw.text((left + 5, 8), label + " response", font=font(20), fill="white")
+        draw.text(
+            (left + cell - 8, 11),
+            f"Pair score {score:.2f}",
+            anchor="ra",
+            font=font(15),
+            fill="white",
+        )
+        maps = responses(model, name, spatial)
+        maximum = RESPONSE_MAX[name]
+        for values, (iw, ih), (x, y, size) in zip(maps, sizes, views):
+            grid = Image.fromarray(values.reshape(height // 16, width // 16))
+            dx, dy = (width - iw) // 2, (height - ih) // 2
+            field = (
+                grid.resize((width, height), RESAMPLE.BILINEAR)
+                .crop((dx, dy, dx + iw, dy + ih))
+                .resize(size, RESAMPLE.BILINEAR)
             )
-            canvas.paste(
-                overlay,
-                (x + (tile[0] - rgb.width) // 2, 45 + view * 170 + (tile[1] - rgb.height) // 2),
-            )
-            slots = np.digitize(maps[view, -16:].reshape(4, 4), limits)
-            reg = Image.fromarray(colors[slots].astype("uint8")).resize((84, 84), RESAMPLE.NEAREST)
-            canvas.paste(reg, (x + 20 + view * 138, 391))
-        for i, label in enumerate([f"<{limits[0]:g}", *(f"{v:g}+" for v in limits)]):
-            dx = x + 53 * i
-            draw.rectangle((dx, 494, dx + 15, 508), fill=tuple(colors[i]))
-            draw.text((dx + 18, 492), label, font=font(13), fill="white")
+            level = np.clip(np.asarray(field) / maximum, 0, 1)
+            if high_contrast:
+                level = level * level * (3 - 2 * level)
+            canvas.paste(Image.fromarray(RAMP[np.rint(255 * level).astype("uint8")]), (left + x, y))
+        y = canvas.height - 25
+        ramp = np.linspace(0, 1, cell - 100)
+        if high_contrast:
+            ramp = ramp * ramp * (3 - 2 * ramp)
+        bar = Image.fromarray(RAMP[np.rint(255 * ramp).astype("uint8")][None]).resize(
+            (len(ramp), 10)
+        )
+        canvas.paste(bar, (left + 32, y + 3))
+        draw.text((left + 7, y - 2), "0", font=font(15), fill="white")
+        draw.text((left + cell - 60, y - 2), f"{maximum:g}", font=font(15), fill="white")
+
     return canvas
 
 
@@ -162,7 +185,7 @@ if __name__ == "__main__":
     parser.add_argument(
         "--high-contrast",
         action="store_true",
-        help="Use stronger response colors with brighter high values and more opaque overlays.",
+        help="Increase contrast in the spatial response color scale.",
     )
     parser.add_argument("--device", help="Default: CUDA when available, otherwise CPU")
     parser.add_argument("--output", type=Path, help="PNG for two images, MP4 for two frame folders")

@@ -54,29 +54,29 @@ hf download facebook/VGGT-Omega vggt_omega_1b_512.pt --revision ba9db085d6b7349b
 
 ## Visualize token responses
 
-In this DROID recording, a robot lifts and releases a towel. Watch the two camera views alongside the sigmoid, additive, and ReLU responses. With `--high-contrast`, low responses appear dark purple and the strongest responses appear pale yellow. Each head keeps its own fixed thresholds throughout the clip.
+Watch the gripper as it lifts and releases the towel. Each row is one camera. The left column shows the recording. In the right column, brighter regions show where the ReLU head gives spatial tokens more weight. The pair score at the top measures similarity between the two views.
 
-![Animated comparison of two camera views and three LPEGS heads as a robot handles a towel](example/droid-towel-responses.gif)
+![Two camera views of a towel grasp beside the corresponding ReLU spatial responses](example/droid-towel-responses.gif)
 
-[Open the full-resolution video (MP4)](example/droid-towel-responses.mp4?raw=1)
+[Open the full-resolution video (MP4)](example/droid-towel-responses.mp4?raw=1) · [Project video](https://shamangary.github.io/lpegs/#tokens)
 
-Run the same two DROID images through all three heads and save the comparison:
+To compare all three heads on one bundled DROID pair:
 
 ```sh
 python visualize.py example/droid/query.png example/droid/gallery/synchronized.png --output responses.png
 ```
 
-![Two DROID camera views with spatial overlays and register responses for the sigmoid, additive, and ReLU heads](example/droid-responses.jpg)
+![Two camera views beside the sigmoid, additive, and ReLU spatial response maps for the same pair](example/droid-responses.jpg)
 
-Each column shows one head’s pair similarity, its spatial response over each camera image, and its 16 register responses per view. The 4 × 4 register grids show token slots in sequence order. ReLU and sigmoid show mean gate weights across channels and blocks. Additive shows the update norm divided by the input norm, averaged across blocks. The legend beneath each head gives its color thresholds. Add `--high-contrast` to the image command for the same stronger colors as the video.
+Read across each camera row. Sigmoid and ReLU show the mean gate weight. Additive shows the size of the learned update relative to the input token. Each head has its own fixed color scale, shared across views and frames. VGGT-Ω produces one spatial token per 16 × 16 patch of the resized input. The display blends neighboring values so you can follow the response across the image.
 
-To make the three-head video above with your own footage, pass two folders of synchronized frames with matching, zero-padded filenames (such as `0001.png` in both). Set `--fps` to the recording rate. This mode requires FFmpeg with H.264 encoding.
+To make the ReLU video with your own footage, pass two folders of synchronized frames with matching, zero-padded filenames (such as `0001.png` in both). Set `--fps` to the recording rate. Video export requires FFmpeg with H.264 encoding.
 
 ```sh
-python visualize.py frames/camera_a frames/camera_b --high-contrast --fps 15 --output responses.mp4
+python visualize.py frames/camera_a frames/camera_b --head relu --fps 15 --output responses.mp4
 ```
 
-Add `--head relu` for the ReLU view from the [project video](https://shamangary.github.io/lpegs/#tokens), or choose `--head sigmoid` or `--head additive`. Each frame pair runs through VGGT-Ω once.
+Use `--head sigmoid` or `--head additive` for another head, or omit `--head` to show all three. Add `--high-contrast` for stronger color separation.
 
 ## Real-robot ranking examples
 
