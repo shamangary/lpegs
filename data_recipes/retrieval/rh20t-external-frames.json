@@ -1,0 +1,292 @@
+{
+  "images/cfg4/task_0047_user_0014_scene_0011_cfg_0004/cam_036422060909/000045.jpg": {
+    "source_frame_index": 45,
+    "video_sha256": "594f8faacd0c3898539403af1049c0bb05d956029bc445591fe54f16b7cbb0a4",
+    "sha256": "bb59d49828d943aa6fc49875910e7003a3076d18e7801e74a4196a1dcfb9107c"
+  },
+  "images/cfg4/task_0047_user_0014_scene_0011_cfg_0004/cam_036422060909/000067.jpg": {
+    "source_frame_index": 67,
+    "video_sha256": "594f8faacd0c3898539403af1049c0bb05d956029bc445591fe54f16b7cbb0a4",
+    "sha256": "8b14734b495997d795f5323fddfc7c9a7cefc96ff4207fcfd2a791bf48df09ba"
+  },
+  "images/cfg4/task_0047_user_0014_scene_0011_cfg_0004/cam_036422060909/000104.jpg": {
+    "source_frame_index": 104,
+    "video_sha256": "594f8faacd0c3898539403af1049c0bb05d956029bc445591fe54f16b7cbb0a4",
+    "sha256": "c444770935358e5ca7a29c63cf9660e975c4257106d8dfd55c63e599dc9dc040"
+  },
+  "images/cfg4/task_0047_user_0014_scene_0011_cfg_0004/cam_036422060909/000126.jpg": {
+    "source_frame_index": 126,
+    "video_sha256": "594f8faacd0c3898539403af1049c0bb05d956029bc445591fe54f16b7cbb0a4",
+    "sha256": "455f85b5f7b22fa4bccef43ad748e51038dd9da3d70528696c1f55713e091d55"
+  },
+  "images/cfg4/task_0047_user_0014_scene_0011_cfg_0004/cam_036422060909/000135.jpg": {
+    "source_frame_index": 135,
+    "video_sha256": "594f8faacd0c3898539403af1049c0bb05d956029bc445591fe54f16b7cbb0a4",
+    "sha256": "bca1f1ae27b2bf9e26cfb8050545c3c2e6442e53a5d9a8ef9fd673ae44974504"
+  },
+  "images/cfg4/task_0047_user_0014_scene_0011_cfg_0004/cam_036422060909/000146.jpg": {
+    "source_frame_index": 146,
+    "video_sha256": "594f8faacd0c3898539403af1049c0bb05d956029bc445591fe54f16b7cbb0a4",
+    "sha256": "e60263fd1ce3579aa30e7a800ef2093bafa6030946fc88485db3284466b96a4e"
+  },
+  "images/cfg4/task_0047_user_0014_scene_0011_cfg_0004/cam_036422060909/000152.jpg": {
+    "source_frame_index": 152,
+    "video_sha256": "594f8faacd0c3898539403af1049c0bb05d956029bc445591fe54f16b7cbb0a4",
+    "sha256": "5eb673d291d90ce809e192f70882bc8cc9f5c8509662f38de3d1e0455d2ad2d1"
+  },
+  "images/cfg4/task_0047_user_0014_scene_0011_cfg_0004/cam_036422060909/000159.jpg": {
+    "source_frame_index": 159,
+    "video_sha256": "594f8faacd0c3898539403af1049c0bb05d956029bc445591fe54f16b7cbb0a4",
+    "sha256": "71a3121737a3b7439fcf2ba7bf14a537e4d6a8bee564a0e0ff867178dfbd5c23"
+  },
+  "images/cfg4/task_0047_user_0014_scene_0011_cfg_0004/cam_036422060909/000162.jpg": {
+    "source_frame_index": 162,
+    "video_sha256": "594f8faacd0c3898539403af1049c0bb05d956029bc445591fe54f16b7cbb0a4",
+    "sha256": "753a5043debc6f23f001065f6863e81ce7ed87c29d39e59a41d7c94f946db064"
+  },
+  "images/cfg4/task_0047_user_0014_scene_0011_cfg_0004/cam_036422060909/000175.jpg": {
+    "source_frame_index": 175,
+    "video_sha256": "594f8faacd0c3898539403af1049c0bb05d956029bc445591fe54f16b7cbb0a4",
+    "sha256": "1f63d702c3c78c2d279c957a6509113c91566079f07b0aa0d764480a1f1bedf5"
+  },
+  "images/cfg4/task_0047_user_0014_scene_0011_cfg_0004/cam_036422060909/000219.jpg": {
+    "source_frame_index": 219,
+    "video_sha256": "594f8faacd0c3898539403af1049c0bb05d956029bc445591fe54f16b7cbb0a4",
+    "sha256": "d62bafacdd8e8e62122c893f3fc102d93a764dc9d9f529d3ccdc11b490914e43"
+  },
+  "images/cfg4/task_0047_user_0014_scene_0011_cfg_0004/cam_036422060909/000233.jpg": {
+    "source_frame_index": 233,
+    "video_sha256": "594f8faacd0c3898539403af1049c0bb05d956029bc445591fe54f16b7cbb0a4",
+    "sha256": "a152035ce6240e6c0d7caabc92f9f97d68d9d7aba0f2980af8fd469c1629a439"
+  },
+  "images/cfg4/task_0047_user_0014_scene_0011_cfg_0004/cam_036422060909/000261.jpg": {
+    "source_frame_index": 261,
+    "video_sha256": "594f8faacd0c3898539403af1049c0bb05d956029bc445591fe54f16b7cbb0a4",
+    "sha256": "423ebcc2cb198e358b9b9ecd5e8c3ef7d1234a5e34a99b1847a145c714248375"
+  },
+  "images/cfg4/task_0047_user_0014_scene_0011_cfg_0004/cam_036422060909/000277.jpg": {
+    "source_frame_index": 277,
+    "video_sha256": "594f8faacd0c3898539403af1049c0bb05d956029bc445591fe54f16b7cbb0a4",
+    "sha256": "fd97e2ae821ec8d5fcbdaf3b324ae8d93a95fad81c6ecd07b5391c9bb25cf4b1"
+  },
+  "images/cfg4/task_0047_user_0014_scene_0011_cfg_0004/cam_036422060909/000284.jpg": {
+    "source_frame_index": 284,
+    "video_sha256": "594f8faacd0c3898539403af1049c0bb05d956029bc445591fe54f16b7cbb0a4",
+    "sha256": "4b0e5bd7fec4a28888dc193e6f7b268aad632cf12cf94dd231ed9b225c8af763"
+  },
+  "images/cfg4/task_0047_user_0014_scene_0011_cfg_0004/cam_036422060909/000299.jpg": {
+    "source_frame_index": 299,
+    "video_sha256": "594f8faacd0c3898539403af1049c0bb05d956029bc445591fe54f16b7cbb0a4",
+    "sha256": "192dca714720150c417b63f27ed346c3ebd8426068a9307ddba4faa0817baf0e"
+  },
+  "images/cfg4/task_0047_user_0014_scene_0011_cfg_0004/cam_036422060909/000318.jpg": {
+    "source_frame_index": 318,
+    "video_sha256": "594f8faacd0c3898539403af1049c0bb05d956029bc445591fe54f16b7cbb0a4",
+    "sha256": "02bfcf5c4dc3b70403f81029a94d930cd1ba328bdf6ddf24ad0ebf3e75c3e533"
+  },
+  "images/cfg4/task_0047_user_0014_scene_0011_cfg_0004/cam_036422060909/000328.jpg": {
+    "source_frame_index": 328,
+    "video_sha256": "594f8faacd0c3898539403af1049c0bb05d956029bc445591fe54f16b7cbb0a4",
+    "sha256": "c49de531c7b112bf460d5041598ae2452b7ef65ac27f1509616661e73ae3ebca"
+  },
+  "images/cfg4/task_0047_user_0014_scene_0011_cfg_0004/cam_036422060909/000337.jpg": {
+    "source_frame_index": 337,
+    "video_sha256": "594f8faacd0c3898539403af1049c0bb05d956029bc445591fe54f16b7cbb0a4",
+    "sha256": "24a198493e6758ab73314e3133cba7cfb3e4857aa1865a2385393a1cdf0a6547"
+  },
+  "images/cfg4/task_0047_user_0014_scene_0011_cfg_0004/cam_036422060909/000350.jpg": {
+    "source_frame_index": 350,
+    "video_sha256": "594f8faacd0c3898539403af1049c0bb05d956029bc445591fe54f16b7cbb0a4",
+    "sha256": "388aad0103fa2cec13cf0e7886374b0d405f3577408a8832e663c066fc7a97fc"
+  },
+  "images/cfg4/task_0047_user_0014_scene_0011_cfg_0004/cam_104122063550/000016.jpg": {
+    "source_frame_index": 16,
+    "video_sha256": "159517feb373a250db00d8d21f61003df83daf08e1e5823ded5ae3de3de74ece",
+    "sha256": "9a10de2373d49ed904665b2f2d31cd2a896771abf6eb619450e35ad00b857224"
+  },
+  "images/cfg4/task_0047_user_0014_scene_0011_cfg_0004/cam_104122063550/000041.jpg": {
+    "source_frame_index": 41,
+    "video_sha256": "159517feb373a250db00d8d21f61003df83daf08e1e5823ded5ae3de3de74ece",
+    "sha256": "ec12738ad07e2089ff4d04d051957392969c196d7516778c5fc3ae7b6bd99e0d"
+  },
+  "images/cfg4/task_0047_user_0014_scene_0011_cfg_0004/cam_104122063550/000058.jpg": {
+    "source_frame_index": 58,
+    "video_sha256": "159517feb373a250db00d8d21f61003df83daf08e1e5823ded5ae3de3de74ece",
+    "sha256": "34120eaf9088417b53ddbe899ce27cfb984534f3f7a9d734477d60ef9f0fe357"
+  },
+  "images/cfg4/task_0047_user_0014_scene_0011_cfg_0004/cam_104122063550/000064.jpg": {
+    "source_frame_index": 64,
+    "video_sha256": "159517feb373a250db00d8d21f61003df83daf08e1e5823ded5ae3de3de74ece",
+    "sha256": "7cfb2af8a42adcd4cce83107c760a7adeebb98bfeda27861349adac30d1545c1"
+  },
+  "images/cfg4/task_0047_user_0014_scene_0011_cfg_0004/cam_104122063550/000087.jpg": {
+    "source_frame_index": 87,
+    "video_sha256": "159517feb373a250db00d8d21f61003df83daf08e1e5823ded5ae3de3de74ece",
+    "sha256": "240c73bd38534075f01b774ff30643918baf1236dbaf38fbdf02bbdc255159a5"
+  },
+  "images/cfg4/task_0047_user_0014_scene_0011_cfg_0004/cam_104122063550/000132.jpg": {
+    "source_frame_index": 132,
+    "video_sha256": "159517feb373a250db00d8d21f61003df83daf08e1e5823ded5ae3de3de74ece",
+    "sha256": "4346dc4b8aadb2a5a615234bc469913c2277d90a8754ef48a96637ce9358e9bf"
+  },
+  "images/cfg4/task_0047_user_0014_scene_0011_cfg_0004/cam_104122063550/000142.jpg": {
+    "source_frame_index": 142,
+    "video_sha256": "159517feb373a250db00d8d21f61003df83daf08e1e5823ded5ae3de3de74ece",
+    "sha256": "ad00001f86d9bc8accff7281a59d84bd04fb5fd116dbdbbe2ad680b5d57cdeab"
+  },
+  "images/cfg4/task_0047_user_0014_scene_0011_cfg_0004/cam_104122063550/000188.jpg": {
+    "source_frame_index": 188,
+    "video_sha256": "159517feb373a250db00d8d21f61003df83daf08e1e5823ded5ae3de3de74ece",
+    "sha256": "3de6f4047841a1b58eeced2b877befd73ca9adffd4b052f338df836d3ab7bb3a"
+  },
+  "images/cfg4/task_0047_user_0014_scene_0011_cfg_0004/cam_104122063550/000196.jpg": {
+    "source_frame_index": 196,
+    "video_sha256": "159517feb373a250db00d8d21f61003df83daf08e1e5823ded5ae3de3de74ece",
+    "sha256": "1c0397e2019246f37de7181e10a62d3bb8b1d5a08b90346c66b38493c5957906"
+  },
+  "images/cfg4/task_0046_user_0014_scene_0013_cfg_0004/cam_036422060909/000051.jpg": {
+    "source_frame_index": 51,
+    "video_sha256": "bba9c4773a11fb940786a1e2f88f7386cf476b8f7dbe4125a2b35cd3bf4da48b",
+    "sha256": "0f9152bab234ee5f745b4564d7ae0e4961c0d84e788ba2002dca195f9d0ba88d"
+  },
+  "images/cfg4/task_0046_user_0014_scene_0013_cfg_0004/cam_036422060909/000070.jpg": {
+    "source_frame_index": 70,
+    "video_sha256": "bba9c4773a11fb940786a1e2f88f7386cf476b8f7dbe4125a2b35cd3bf4da48b",
+    "sha256": "05251f0980f1d594a24aa92846cfeffbfc477fd2ed199a5b65d3e9a08cc55c0b"
+  },
+  "images/cfg4/task_0046_user_0014_scene_0013_cfg_0004/cam_036422060909/000088.jpg": {
+    "source_frame_index": 88,
+    "video_sha256": "bba9c4773a11fb940786a1e2f88f7386cf476b8f7dbe4125a2b35cd3bf4da48b",
+    "sha256": "470c55dc39f5afd80bfa487e6df506981209bc5ef1bd2bdf0620bcbc41e3e9a8"
+  },
+  "images/cfg4/task_0046_user_0014_scene_0013_cfg_0004/cam_036422060909/000105.jpg": {
+    "source_frame_index": 105,
+    "video_sha256": "bba9c4773a11fb940786a1e2f88f7386cf476b8f7dbe4125a2b35cd3bf4da48b",
+    "sha256": "b1f46ea4b9591e1c73b6bfd424c47637d88508dc90d3c03ff03697e0b4106e4f"
+  },
+  "images/cfg4/task_0046_user_0014_scene_0013_cfg_0004/cam_036422060909/000119.jpg": {
+    "source_frame_index": 119,
+    "video_sha256": "bba9c4773a11fb940786a1e2f88f7386cf476b8f7dbe4125a2b35cd3bf4da48b",
+    "sha256": "662f31c9d7bfcf97eec7171decbd487d05d502b5adb4a0f0ecc5a41b88285a99"
+  },
+  "images/cfg4/task_0046_user_0014_scene_0013_cfg_0004/cam_036422060909/000134.jpg": {
+    "source_frame_index": 134,
+    "video_sha256": "bba9c4773a11fb940786a1e2f88f7386cf476b8f7dbe4125a2b35cd3bf4da48b",
+    "sha256": "c87cbad732d36744781c102d184a72000a42d743771aaea2401e56859315f666"
+  },
+  "images/cfg4/task_0046_user_0014_scene_0013_cfg_0004/cam_036422060909/000182.jpg": {
+    "source_frame_index": 182,
+    "video_sha256": "bba9c4773a11fb940786a1e2f88f7386cf476b8f7dbe4125a2b35cd3bf4da48b",
+    "sha256": "e858f6238c5e259481c6b94df6a678abf52957c25cecc48f82d251fbd03f97b8"
+  },
+  "images/cfg4/task_0046_user_0014_scene_0013_cfg_0004/cam_036422060909/000197.jpg": {
+    "source_frame_index": 197,
+    "video_sha256": "bba9c4773a11fb940786a1e2f88f7386cf476b8f7dbe4125a2b35cd3bf4da48b",
+    "sha256": "2539cd32e3b60931eb559bdee80cac90f8c60632586a18146d6d5ccb88ab7f81"
+  },
+  "images/cfg4/task_0046_user_0014_scene_0013_cfg_0004/cam_036422060909/000200.jpg": {
+    "source_frame_index": 200,
+    "video_sha256": "bba9c4773a11fb940786a1e2f88f7386cf476b8f7dbe4125a2b35cd3bf4da48b",
+    "sha256": "a0ec3842a250f4ea2bebd8eb39ecb31cf794b0de81747290c036439c7a4db740"
+  },
+  "images/cfg4/task_0046_user_0014_scene_0013_cfg_0004/cam_036422060909/000204.jpg": {
+    "source_frame_index": 204,
+    "video_sha256": "bba9c4773a11fb940786a1e2f88f7386cf476b8f7dbe4125a2b35cd3bf4da48b",
+    "sha256": "2c613028c36c7441c93b32a46c07bc44ee49f0d8d0bfff9eb132d200e4421f91"
+  },
+  "images/cfg4/task_0046_user_0014_scene_0013_cfg_0004/cam_036422060909/000230.jpg": {
+    "source_frame_index": 230,
+    "video_sha256": "bba9c4773a11fb940786a1e2f88f7386cf476b8f7dbe4125a2b35cd3bf4da48b",
+    "sha256": "4af868da2b1542cd46f2456fcd31cb0a73c28132753fe4a709a697680fc14eeb"
+  },
+  "images/cfg4/task_0046_user_0014_scene_0013_cfg_0004/cam_036422060909/000245.jpg": {
+    "source_frame_index": 245,
+    "video_sha256": "bba9c4773a11fb940786a1e2f88f7386cf476b8f7dbe4125a2b35cd3bf4da48b",
+    "sha256": "d9c6bbd620a8077be85c6b872170c6cc1846c681c90f49741678f53634efcb1a"
+  },
+  "images/cfg4/task_0046_user_0014_scene_0013_cfg_0004/cam_036422060909/000266.jpg": {
+    "source_frame_index": 266,
+    "video_sha256": "bba9c4773a11fb940786a1e2f88f7386cf476b8f7dbe4125a2b35cd3bf4da48b",
+    "sha256": "fbbac859313f1c0a44b49f7a7ac97150f9a0877e017906fc05b3d5ef321d5c7b"
+  },
+  "images/cfg4/task_0046_user_0014_scene_0013_cfg_0004/cam_036422060909/000287.jpg": {
+    "source_frame_index": 287,
+    "video_sha256": "bba9c4773a11fb940786a1e2f88f7386cf476b8f7dbe4125a2b35cd3bf4da48b",
+    "sha256": "00c02c452f750c2705a1c0777c9db60a6008e1e57f1e64e96b1401badfd62c63"
+  },
+  "images/cfg4/task_0046_user_0014_scene_0013_cfg_0004/cam_036422060909/000338.jpg": {
+    "source_frame_index": 338,
+    "video_sha256": "bba9c4773a11fb940786a1e2f88f7386cf476b8f7dbe4125a2b35cd3bf4da48b",
+    "sha256": "41459a0ed10ac3247013537caf036817b21f475f31f2522bcfd6e082febdb16c"
+  },
+  "images/cfg4/task_0046_user_0014_scene_0013_cfg_0004/cam_036422060909/000352.jpg": {
+    "source_frame_index": 352,
+    "video_sha256": "bba9c4773a11fb940786a1e2f88f7386cf476b8f7dbe4125a2b35cd3bf4da48b",
+    "sha256": "d4b1adfbce2572d3f9393a5d06bbcffde5b0ee8a94d4e00cd42a72624d1604aa"
+  },
+  "images/cfg4/task_0046_user_0014_scene_0013_cfg_0004/cam_036422060909/000363.jpg": {
+    "source_frame_index": 363,
+    "video_sha256": "bba9c4773a11fb940786a1e2f88f7386cf476b8f7dbe4125a2b35cd3bf4da48b",
+    "sha256": "38aa0ee340e81bf388a7b409d8b750fb247074fcc4d55bc380b22405e1145f1a"
+  },
+  "images/cfg4/task_0046_user_0014_scene_0013_cfg_0004/cam_036422060909/000376.jpg": {
+    "source_frame_index": 376,
+    "video_sha256": "bba9c4773a11fb940786a1e2f88f7386cf476b8f7dbe4125a2b35cd3bf4da48b",
+    "sha256": "8f7f9cf4c1e2f386f61c14d3bb24155f70dcf0e2ca97f307378846f4e17e0bf6"
+  },
+  "images/cfg4/task_0046_user_0014_scene_0013_cfg_0004/cam_036422060909/000383.jpg": {
+    "source_frame_index": 383,
+    "video_sha256": "bba9c4773a11fb940786a1e2f88f7386cf476b8f7dbe4125a2b35cd3bf4da48b",
+    "sha256": "3c133ad22b6e12513f7f79b3adc6906c96e6e760f45cdca9bcefda9b5a5e827c"
+  },
+  "images/cfg4/task_0046_user_0014_scene_0013_cfg_0004/cam_036422060909/000398.jpg": {
+    "source_frame_index": 398,
+    "video_sha256": "bba9c4773a11fb940786a1e2f88f7386cf476b8f7dbe4125a2b35cd3bf4da48b",
+    "sha256": "827be7af08b35c48cc589d4fb583b74b00bda314a3f5076759df87f8a8371932"
+  },
+  "images/cfg4/task_0046_user_0014_scene_0013_cfg_0004/cam_104422070011/000027.jpg": {
+    "source_frame_index": 27,
+    "video_sha256": "89f78daf26b8dac9ce5e8d00f5749f9c6f807ecb57bed90e959e814878928d23",
+    "sha256": "2b347383a7c87009252e34e7c1903101905dfe5a5a5a6169c2e8188a07a77924"
+  },
+  "images/cfg4/task_0046_user_0014_scene_0013_cfg_0004/cam_104422070011/000073.jpg": {
+    "source_frame_index": 73,
+    "video_sha256": "89f78daf26b8dac9ce5e8d00f5749f9c6f807ecb57bed90e959e814878928d23",
+    "sha256": "c6ea1ec8cef65c80f5a85791e3538b0152bec984173606326c81045d24fbe2cd"
+  },
+  "images/cfg4/task_0046_user_0014_scene_0013_cfg_0004/cam_104422070011/000151.jpg": {
+    "source_frame_index": 151,
+    "video_sha256": "89f78daf26b8dac9ce5e8d00f5749f9c6f807ecb57bed90e959e814878928d23",
+    "sha256": "6fff60a3dc10f65984acfad4b10a6dacb5c7283f876ca92f651ff35589d14dbf"
+  },
+  "images/cfg4/task_0046_user_0014_scene_0013_cfg_0004/cam_104422070011/000173.jpg": {
+    "source_frame_index": 173,
+    "video_sha256": "89f78daf26b8dac9ce5e8d00f5749f9c6f807ecb57bed90e959e814878928d23",
+    "sha256": "8376215fad631c7c263b8f415fb5beffa45897a540ffbe95d6cc90d1a17426f3"
+  },
+  "images/cfg4/task_0046_user_0014_scene_0013_cfg_0004/cam_104422070011/000209.jpg": {
+    "source_frame_index": 209,
+    "video_sha256": "89f78daf26b8dac9ce5e8d00f5749f9c6f807ecb57bed90e959e814878928d23",
+    "sha256": "049c7340902927c19c27e68bb1ac317426e3a16ef3adf13cdf264718826152ed"
+  },
+  "images/cfg4/task_0046_user_0014_scene_0013_cfg_0004/cam_104422070011/000241.jpg": {
+    "source_frame_index": 241,
+    "video_sha256": "89f78daf26b8dac9ce5e8d00f5749f9c6f807ecb57bed90e959e814878928d23",
+    "sha256": "db2c301b5103562c49f94f68a4f99a2e83d78f525858c6aaec626fb9b9ae033b"
+  },
+  "images/cfg4/task_0046_user_0014_scene_0013_cfg_0004/cam_104422070011/000304.jpg": {
+    "source_frame_index": 304,
+    "video_sha256": "89f78daf26b8dac9ce5e8d00f5749f9c6f807ecb57bed90e959e814878928d23",
+    "sha256": "f1eb5f73f07e4dd7cd3d6184cab635ce6325ff468be64334e147794a2b399f6d"
+  },
+  "images/cfg4/task_0046_user_0014_scene_0013_cfg_0004/cam_104422070011/000327.jpg": {
+    "source_frame_index": 327,
+    "video_sha256": "89f78daf26b8dac9ce5e8d00f5749f9c6f807ecb57bed90e959e814878928d23",
+    "sha256": "72892078915c9ac887dd5cb629c3b1b0073bd2a62c2c0ecde358756b22ccc234"
+  },
+  "images/cfg4/task_0046_user_0014_scene_0013_cfg_0004/cam_104422070011/000359.jpg": {
+    "source_frame_index": 359,
+    "video_sha256": "89f78daf26b8dac9ce5e8d00f5749f9c6f807ecb57bed90e959e814878928d23",
+    "sha256": "ce09c990f4a001a869371b9097bb392d5bc54aa513c78b221056d9b65620e3b7"
+  }
+}

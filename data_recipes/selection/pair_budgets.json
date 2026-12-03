@@ -1,0 +1,213 @@
+{
+  "status": "target_budgets_not_materialized",
+  "unit": "One labeled comparison between two images; reversed order does not count as an additional pair.",
+  "categories": [
+    "appearance",
+    "viewpoint",
+    "mixed"
+  ],
+  "label_balance": "Exactly 50% positive and 50% negative in every dataset/split/category.",
+  "count_policy": "Count unique unordered image pairs within a split, with observation/render recipes included in image identity. Count reused query-positive pairs only once; triplet grouping must not inflate totals.",
+  "datasets": {
+    "maniskill-gc": {
+      "train": {
+        "pairs": 40000,
+        "positive": 20000,
+        "negative": 20000,
+        "triplet_equivalent": 20000,
+        "by_category": {
+          "appearance": {
+            "pairs": 13334,
+            "positive": 6667,
+            "negative": 6667
+          },
+          "viewpoint": {
+            "pairs": 13334,
+            "positive": 6667,
+            "negative": 6667
+          },
+          "mixed": {
+            "pairs": 13332,
+            "positive": 6666,
+            "negative": 6666
+          }
+        }
+      },
+      "validation": {
+        "pairs": 8000,
+        "positive": 4000,
+        "negative": 4000,
+        "triplet_equivalent": 4000,
+        "by_category": {
+          "appearance": {
+            "pairs": 2668,
+            "positive": 1334,
+            "negative": 1334
+          },
+          "viewpoint": {
+            "pairs": 2666,
+            "positive": 1333,
+            "negative": 1333
+          },
+          "mixed": {
+            "pairs": 2666,
+            "positive": 1333,
+            "negative": 1333
+          }
+        }
+      }
+    },
+    "carla": {
+      "train": {
+        "pairs": 10000,
+        "positive": 5000,
+        "negative": 5000,
+        "triplet_equivalent": 5000,
+        "by_category": {
+          "appearance": {
+            "pairs": 10000,
+            "positive": 5000,
+            "negative": 5000
+          }
+        }
+      },
+      "validation": {
+        "pairs": 2000,
+        "positive": 1000,
+        "negative": 1000,
+        "triplet_equivalent": 1000,
+        "by_category": {
+          "appearance": {
+            "pairs": 2000,
+            "positive": 1000,
+            "negative": 1000
+          }
+        }
+      }
+    },
+    "vkitti2": {
+      "train": {
+        "pairs": 20000,
+        "positive": 10000,
+        "negative": 10000,
+        "triplet_equivalent": 10000,
+        "by_category": {
+          "appearance": {
+            "pairs": 6666,
+            "positive": 3333,
+            "negative": 3333
+          },
+          "viewpoint": {
+            "pairs": 6666,
+            "positive": 3333,
+            "negative": 3333
+          },
+          "mixed": {
+            "pairs": 6668,
+            "positive": 3334,
+            "negative": 3334
+          }
+        }
+      },
+      "validation": {
+        "pairs": 4000,
+        "positive": 2000,
+        "negative": 2000,
+        "triplet_equivalent": 2000,
+        "by_category": {
+          "appearance": {
+            "pairs": 1332,
+            "positive": 666,
+            "negative": 666
+          },
+          "viewpoint": {
+            "pairs": 1334,
+            "positive": 667,
+            "negative": 667
+          },
+          "mixed": {
+            "pairs": 1334,
+            "positive": 667,
+            "negative": 667
+          }
+        }
+      }
+    },
+    "robolight": {
+      "train": {
+        "pairs": 40000,
+        "positive": 20000,
+        "negative": 20000,
+        "triplet_equivalent": 20000,
+        "by_category": {
+          "appearance": {
+            "pairs": 13334,
+            "positive": 6667,
+            "negative": 6667
+          },
+          "viewpoint": {
+            "pairs": 13334,
+            "positive": 6667,
+            "negative": 6667
+          },
+          "mixed": {
+            "pairs": 13332,
+            "positive": 6666,
+            "negative": 6666
+          }
+        }
+      },
+      "validation": {
+        "pairs": 8000,
+        "positive": 4000,
+        "negative": 4000,
+        "triplet_equivalent": 4000,
+        "by_category": {
+          "appearance": {
+            "pairs": 2668,
+            "positive": 1334,
+            "negative": 1334
+          },
+          "viewpoint": {
+            "pairs": 2666,
+            "positive": 1333,
+            "negative": 1333
+          },
+          "mixed": {
+            "pairs": 2666,
+            "positive": 1333,
+            "negative": 1333
+          }
+        }
+      }
+    }
+  },
+  "totals": {
+    "train": {
+      "pairs": 110000,
+      "by_category": {
+        "appearance": 43334,
+        "viewpoint": 33334,
+        "mixed": 33332
+      }
+    },
+    "validation": {
+      "pairs": 22000,
+      "by_category": {
+        "appearance": 8668,
+        "viewpoint": 6666,
+        "mixed": 6666
+      }
+    }
+  },
+  "constraints": [
+    "Apply protocol.json source-group and illumination holdouts before sampling.",
+    "ManiSkill validation uses physical 3D-background scenes; add controlled appearance/viewpoint renders.",
+    "Validate exact-state positives and changed-state negatives before counting.",
+    "Query, positive and negative illumination comes from the split-specific eligible pool, independently of labels; preserve validation-category constraints.",
+    "Freeze validation manifest and recipes once constructed; no model-score-based pair selection.",
+    "Do not fill shortages by duplicate pairs, reversing pairs, or relaxing state/split constraints. Report shortages and expand source coverage.",
+    "Budgets are per fixed manifest, not cumulative draws or training steps."
+  ],
+  "validation_to_training_ratio": 0.2
+}

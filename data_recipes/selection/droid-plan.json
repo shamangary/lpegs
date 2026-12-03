@@ -1,0 +1,32 @@
+{
+  "status": "source_download_complete_frame_validation_in_progress",
+  "user_confirmed_stratification": "lab-balanced, scene-diverse",
+  "labs_target": 13,
+  "episodes_per_lab_target": 10,
+  "total_episodes_if_feasible": 130,
+  "scene_policy": "Within each lab, prioritize least-represented recorded task labels; use least-represented verified (lab, building, scene_id) groups to break ties, followed by seeded rank. Report scene reuse and shortfalls.",
+  "anchors_per_episode": 10,
+  "camera_direction": "ext1_to_ext2",
+  "wrist_cameras": false,
+  "gallery_size": 100,
+  "queries_if_feasible": 1300,
+  "pair_comparisons_per_method_if_feasible": 130000,
+  "selection_seed": 20261107,
+  "selection_uses_model_scores": false,
+  "aggregation": "Per-lab results and equal-lab mean",
+  "evaluation_started": false,
+  "task_policy": "Balance recorded current_task labels within each lab, with whitespace/case normalization only; scene diversity breaks ties; task labels are not canonical semantic classes",
+  "gallery_policy_status": "specified before model evaluation; pending dataset validation",
+  "selection_policy": "Choose candidate with fewest accepted episodes for its task label, then fewest for its scene, then seeded rank; objective eligibility failures do not consume quota",
+  "objective": "Download and prepare a lab-balanced DROID evaluation subset: 13 labs with 10 eligible episodes per lab, balancing recorded task labels within each lab and favoring scene diversity. Use 10 eligible timestamps per episode, fixed external camera ext1-to-ext2 direction, no wrist cameras, and 100 gallery candidates per query. Freeze score-independent sampling; download original external-camera videos and state/timestamp metadata; validate images, synchronization, galleries, and actual lab/task/scene coverage. Report eligibility shortfalls without duplicating episodes.",
+  "supersedes": "The earlier target of 86 verb categories and three episodes per category is superseded by the user-confirmed lab-balanced setting.",
+  "gallery_policy": {
+    "episodes_per_group": 5,
+    "groups_per_lab": 2,
+    "queries_per_group": 50,
+    "synchronized_targets_per_episode": 10,
+    "temporal_distractors_per_episode": 10,
+    "gallery_candidates_per_group": 100,
+    "scope": "Within-lab shared galleries; synchronized-frame retrieval labels are not exhaustive physical-state equivalence labels."
+  }
+}

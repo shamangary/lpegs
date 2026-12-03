@@ -1,0 +1,72 @@
+{
+  "status": "specified_pending_complete_manifests",
+  "carla": {
+    "train": [
+      "ClearNoon",
+      "CloudyNoon",
+      "WetNoon"
+    ],
+    "validation": [
+      "ClearSunset",
+      "MidRainSunset",
+      "HardRainNoon"
+    ]
+  },
+  "vkitti2": {
+    "train": [
+      "clone",
+      "overcast",
+      "rain"
+    ],
+    "validation": [
+      "morning",
+      "sunset",
+      "fog"
+    ],
+    "note": "Angle variants inherit illumination identity; do not treat camera-angle IDs as new lighting."
+  },
+  "robolight": {
+    "rgb_stacking": {
+      "train": [
+        "0_0_255",
+        "0_255_0",
+        "255_0_0"
+      ],
+      "validation": [
+        "255_0_255",
+        "255_255_255"
+      ]
+    },
+    "donut_hanging": {
+      "train": [
+        "front_light",
+        "left_light",
+        "rear_light"
+      ],
+      "validation": [
+        "omni_light",
+        "right_light"
+      ]
+    },
+    "sparkling_sorting": {
+      "train_real": [
+        "140lux",
+        "1400lux"
+      ],
+      "validation_real": [
+        "700lux"
+      ],
+      "validation_appearance": "Additional held-out HDR mixtures required for appearance/mixed variation; 700lux alone supports only same-light viewpoint comparisons."
+    },
+    "interpolation": "Output illumination is held out by mixture recipe and alpha support. Validation donor basis conditions may overlap training basis conditions, but their canonical physical source groups and source images must be disjoint. Donor-only images cannot be direct validation observations."
+  },
+  "maniskill-gc": {
+    "train": "Original ManiSkill-GC source scenes",
+    "validation": "Physical 3D-background domain, starting with physical_2929",
+    "source_manifest": "splits/external_test/physical_2929/manifest.json",
+    "v2_role": "Validation only, excluded from v2 training; historical path retained without copying images.",
+    "availability": "Existing triplets are mixed viewpoint and illumination. Appearance-only and viewpoint-only require controlled additional renders.",
+    "leakage_check": "Audit simulation seeds, source motions/trajectories, assets and lighting recipes; exclude shared source trajectories from training.",
+    "prior_use": "Previously inspected evaluation domain, not an untouched final test. DROID remains final test domain."
+  }
+}

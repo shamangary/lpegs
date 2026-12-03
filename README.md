@@ -72,6 +72,8 @@ python rank.py --query query.jpg --gallery candidates/
 
 ## Paper datasets
 
+The [data recipes](data_recipes/) rebuild every paper manifest from this checkout and document how to select, render or decode the images for each dataset.
+
 Training and validation count labeled image pairs. A frame reused in several pairs counts once in the unique-frame column for that split. RoboLight counts include externally referenced frames.
 
 | Source | Train pairs | Unique train frames | Validation pairs | Unique validation frames |
@@ -87,7 +89,7 @@ Training and validation count labeled image pairs. A frame reused in several pai
 | DROID | 130 | 3,900 | 1,300 | 130,000 |
 | RH20T | 140 | 4,060 | 1,260 | 126,000 |
 
-[Hugging Face dataset and download instructions](https://huggingface.co/datasets/shamangary/lpegs) (private preview). All split manifests are included. RH20T hosts 4,002 of 4,060 frames and provides recovery instructions for the other 58. [RoboLight reconstruction is unfinished](tools/robolight.md).
+[Hugging Face dataset and download instructions](https://huggingface.co/datasets/shamangary/lpegs) (private preview). All split manifests are included. The dataset hosts the prepared ManiSkill-GC, CARLA / LAIA, Virtual KITTI 2 and DROID images. For RoboLight, use the [raw-frame and illumination-mixture preparation guide](tools/robolight.md). The RH20T test archive contains 4,002 of 4,060 frames. The [RH20T recovery script and instructions](data_recipes/README.md#prepare-test-images) restore the remaining 58 from authorized native videos.
 
 <details>
 <summary>See example grids for all four splits</summary>

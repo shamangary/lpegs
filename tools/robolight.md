@@ -1,18 +1,32 @@
-# RoboLight reconstruction — unfinished
+# Prepare the RoboLight paper pairs
 
-The [private LPEGS dataset](https://huggingface.co/datasets/shamangary/lpegs) stores the pair manifests and image checksums. The [RoboLight authors](https://github.com/ShutongJIN/RoboLight) host the original captures at KTH. The preparation script downloads only the original PNGs referenced by the selected split, preserves their LPEGS paths, and checks each file against the paper dataset's SHA-256.
+From the repository root, generate the paper manifests and image checksums from the bundled [data recipes](../data_recipes/). This step and inventory mode use only the Python standard library.
 
 ```sh
-hf download shamangary/lpegs --repo-type dataset --revision 7a2f605779a4d5776c6b0ad40e663bf1fe628d53 --include 'data/source-*.jsonl.gz' 'source-images/image-sha256.json.gz' --local-dir metadata
+python data_recipes/build_manifests.py metadata
 python tools/prepare_robolight.py validation --metadata metadata --inventory
-python tools/prepare_robolight.py validation --metadata metadata --output prepared
 ```
 
-Use an authorized Hugging Face login while the dataset is private. Replace `validation` with `train` for the training split. To use a local RoboLight download, add `--upstream-root /path/to/robolight`. Rerunning verifies and reuses previously downloaded files.
+For reconstruction, use a separate Python 3.11 environment. The PNG hashes depend on the numerical libraries and encoder. The pinned packages reproduce the legacy CPU pipeline on Linux x86-64.
 
-| Unique frames per split | KTH PNGs | Processed LPEGS frames |
-| --- | ---: | ---: |
-| Training | 18,211 | 37,401 |
-| Validation | 3,209 | 7,549 |
+```sh
+python3.11 -m venv .venv-robolight
+.venv-robolight/bin/python -m pip install -r tools/robolight/requirements.txt
+.venv-robolight/bin/python tools/prepare_robolight.py validation --metadata metadata --output prepared
+.venv-robolight/bin/python tools/prepare_robolight.py train --metadata metadata --output prepared
+```
 
-Every paper pair needs at least one processed frame. The manifests identify processed frames by cache key and checksum. Rebuilding them from raw recordings still requires the source-frame mapping and mixture recipes. An upstream-only run therefore exits with status 2 and zero complete pairs. If you have the original processed image tree, add `--cache-root /path/to/source` (the directory containing `data/robolight_v2_cache/`). If you have an original LPEGS split archive instead, use `python tools/restore_robolight_archives.py --help` to restore it into the output directory first. The preparation script writes `robolight-<split>.verified.jsonl` with the original labels, IDs and paths for each pair whose two images passed verification.
+| Split | Wrist PNGs copied from KTH | External-camera PNGs rendered from Bayer RAW | Verified pairs on completion |
+| --- | ---: | ---: | ---: |
+| Train | 18,211 | 37,401 | 40,000 |
+| Validation | 3,209 | 7,549 | 8,000 |
+
+The command fetches the selected wrist PNGs and Bayer NPY files from the [original KTH captures](https://cloudgripper.eecs.kth.se:8443/dataset/robolight/). To read a local copy, append `--upstream-root /path/to/robolight`, pointing to the directory containing the task folders. Online runs reuse donor files in `prepared/raw`. Use `--raw-cache /path/on/large/disk` to choose another location. Preparing a full split entails thousands of full-resolution CPU ISP runs. Reruns verify and reuse finished PNGs.
+
+Each entry in the [split recipes](robolight/recipes/) maps an LPEGS PNG path to either `[raw_path]` or `[first_raw_path, second_raw_path, alpha]`. The paths and coefficients come from the accepted legacy RoboLight triplets. For mixtures the renderer combines the ordered Bayer planes with weights `alpha` and `1 - alpha` in float32 and rounds to uint16 before applying the authors' ISP. It rounds the uint16 ISP output divided by 257 to produce the 8-bit PNG. The vendored CPU implementation and configuration come from [RoboLight commit 1cf5c7f](https://github.com/ShutongJIN/RoboLight/tree/1cf5c7f4344539bd8547ccdd8ed6815643fc8bed/data_process).
+
+Each output must match the published SHA-256 before it is installed. A completed run writes `prepared/robolight-<split>.verified.jsonl` with the original IDs, labels and pair order. Resolve its image paths relative to `prepared/`.
+
+If you already have the processed image tree, pass `--cache-root /path/to/source` pointing to the directory containing `data/robolight_v2_cache/`. To restore from an original LPEGS split archive, run `python tools/restore_robolight_archives.py --help` and restore into the same output directory before preparing the split. Both workflows can use the Python standard library alone.
+
+For maintainers with the original `vggt-lpips-dataset` checkout, [export_recipes.py](robolight/export_recipes.py) regenerates either recipe index from `splits/v2/manifests/robolight_<split>.json` and checks each recipe against the original cache key.

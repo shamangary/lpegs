@@ -1,0 +1,204 @@
+{
+  "ai2thor/ai2thor-hab/assets/stages/iTHOR/FloorPlan1_physics.glb": {
+    "output_sha256": "75da6109562fedbd68479173d47e2c2e612d547bdc4f901d3ffa0e5f3ce88ca6",
+    "source_sha256": "93a2d5c43d9432e1db750999b77c92caa4ffdfe4d965a2904363ae4fe6474803"
+  },
+  "ai2thor/ai2thor-hab/assets/stages/iTHOR/FloorPlan201_physics.glb": {
+    "output_sha256": "f83837ec9a1e5495c7061e0ffa5952d684b350f859da1c7674f29bc7b8b3f75f",
+    "source_sha256": "ac7edfd0d843215be9906fc34205ff796206885f5f276579885eb2809e5fd578"
+  },
+  "ai2thor/ai2thor-hab/assets/stages/iTHOR/FloorPlan301_physics.glb": {
+    "output_sha256": "569d60e7eb77ff790a56cfb3f33b90a24f8ab162c206822a7c4edd6058aa7420",
+    "source_sha256": "c89493ca95b20926f988159b344926859a666bc97d335385a4f8aedbb74c3aca"
+  },
+  "ai2thor/ai2thorhab-uncompressed/assets/objects/Bed_1.glb": {
+    "output_sha256": "9c0abe572efaf293dd662474a2c323569ebcf0e3bd74a822bb08301819a645e0",
+    "source_sha256": "e320226d795ba802fc8517c878adcfd51697d66fdb60385225cfeb52bfa4eaa5"
+  },
+  "ai2thor/ai2thorhab-uncompressed/assets/objects/Desk_301_1.glb": {
+    "output_sha256": "1ec9fcef9128d7c66799269fd2dc7c336f68520774475eeaa355da3fd720e508",
+    "source_sha256": "bda2d8b6eb7730dce38317dbe9db70c6ea56eba8a461dea0b9c0039d556986a7"
+  },
+  "ai2thor/ai2thorhab-uncompressed/assets/objects/Dresser_301_1.glb": {
+    "output_sha256": "b4449c3c789cdf1d27d554775c699f5038f188eec6d47743d183902178bf1b2a",
+    "source_sha256": "f4abdb3770cc2f61b3b866ef029c6dd86cacb7fc6625dc96043fe7e20a335cd0"
+  },
+  "ai2thor/ai2thorhab-uncompressed/assets/objects/FloorPlan1_physics-Cabinet_07bf9f23.glb": {
+    "output_sha256": "3d304703a09c702e5cdd57e5a8cc222ea3188ecaffc2e66f3279ff97d90211b3",
+    "source_sha256": "a6f275e5ed626e876a4886cf09d1e70680d3d3c398c2a02e8c567c8a9c59ca06"
+  },
+  "ai2thor/ai2thorhab-uncompressed/assets/objects/FloorPlan1_physics-Cabinet_41c7fc3b.glb": {
+    "output_sha256": "471371b9dca662a50e49710c8959e08642afd81d1fde515d9d79ef71bfda99f0",
+    "source_sha256": "1f310b20d9de89b2bba1ebed7ba2448ee4427c24329e73d8b8a073f3fc5fd3f2"
+  },
+  "ai2thor/ai2thorhab-uncompressed/assets/objects/FloorPlan1_physics-Cabinet_4223545f.glb": {
+    "output_sha256": "2be2c0e192ad5a27ce217d2378760ce3e1264ada176a2590dfc325b92535b0c4",
+    "source_sha256": "6df11750393b494a8fdecf175aa5b4ac243cc9fe5b22095aedd429321ae03b89"
+  },
+  "ai2thor/ai2thorhab-uncompressed/assets/objects/FloorPlan1_physics-Cabinet_64c8b7ce.glb": {
+    "output_sha256": "6c113dab4230b1c17e936ce81b5caf7867fe0115c4adfa76d843f6dad43b0930",
+    "source_sha256": "37a4e6b9c83c29fac987e64ef3d6f47403dd304edc37cdbce0e70b2f93608d6e"
+  },
+  "ai2thor/ai2thorhab-uncompressed/assets/objects/FloorPlan1_physics-Cabinet_67e9cbea.glb": {
+    "output_sha256": "7d156ed9bd95be2630fa8c7b981320437f8b9a0828ce5801822e9ff16857e153",
+    "source_sha256": "89ec32c29719e7d7e6404e1c50945394d7c3d0cc7b277665c590d0ac438f5cb1"
+  },
+  "ai2thor/ai2thorhab-uncompressed/assets/objects/FloorPlan1_physics-Cabinet_7d7a3425.glb": {
+    "output_sha256": "f0afc30243e7e7d981c2561335e8a302d7df4ab19592ef5f92ddfa0617202d95",
+    "source_sha256": "4484b6092995c4f6c0e1bceab620a43dc1ee5cbb19ebcbaf7081d4b7d1b159e3"
+  },
+  "ai2thor/ai2thorhab-uncompressed/assets/objects/FloorPlan1_physics-Cabinet_83d77a74.glb": {
+    "output_sha256": "934522f0d218e6fbb49515da999ab963889ccac639d29947989f73349a65125e",
+    "source_sha256": "377fca4e3df1d4a02753934532cb4137129b675fc64586a0764b4d9e8954f805"
+  },
+  "ai2thor/ai2thorhab-uncompressed/assets/objects/FloorPlan1_physics-Cabinet_afbfa706.glb": {
+    "output_sha256": "0b2efa9fe7a674f547e9f25afd5966aa8f14426cf770310554cde8161754fc29",
+    "source_sha256": "1a02c210866bff0f7f385c07ad2ea2b2030e9c0c59a5e5964171ba44d861834d"
+  },
+  "ai2thor/ai2thorhab-uncompressed/assets/objects/FloorPlan1_physics-Cabinet_b69a8cbf.glb": {
+    "output_sha256": "f0334b52f60b443fdddab443767c5694af1b14fde5f903881bf98e0a605ed485",
+    "source_sha256": "54067ab73d2db184c0c8b599a370133649e6c2e3b8391407cad12c6cda9ca62e"
+  },
+  "ai2thor/ai2thorhab-uncompressed/assets/objects/FloorPlan1_physics-DoorFrame.glb": {
+    "output_sha256": "51751d0e8b2bff73ea79b9de047945b65bb1873d70746a87839d56028fd3a7f0",
+    "source_sha256": "c56ea377c76f820bc59430bc22ad604379ca78a8db95df69732aec775678e082"
+  },
+  "ai2thor/ai2thorhab-uncompressed/assets/objects/FloorPlan1_physics-DoorFrame_1.glb": {
+    "output_sha256": "ad66c6879590c6dc3210da7c7c17a1428a6b624a97c1a4f870b387f9474a5a5f",
+    "source_sha256": "60d4a4d719fcd013ade2d437e604dd0c1ce371fa07e89c0646d0a2211d834d9f"
+  },
+  "ai2thor/ai2thorhab-uncompressed/assets/objects/FloorPlan1_physics-Drawer_14af4910.glb": {
+    "output_sha256": "bc8422a95bc625c13bd4e1e5231ed15639e53b6de308aa20c6aaba5a48f70b8b",
+    "source_sha256": "dea10b479a1eed6d19f56894e785f82c86486e90bacb65954efc617422a5d7ee"
+  },
+  "ai2thor/ai2thorhab-uncompressed/assets/objects/FloorPlan1_physics-Drawer_454fdaaf.glb": {
+    "output_sha256": "c37438df13bf72ad4de05a98eb4bbaba8d7b6c14a0d56ac8d7510f6885c1252e",
+    "source_sha256": "29576959c99f6585167bec5db5d966ed64cdcf2f7786f10db28ee342b96ac011"
+  },
+  "ai2thor/ai2thorhab-uncompressed/assets/objects/FloorPlan1_physics-Drawer_45b02cbc.glb": {
+    "output_sha256": "f5ff07de17852ba3a87ffad972e8473ae6dd9f599ab93935fe3a2c751ab6fb26",
+    "source_sha256": "78a470a7fab71957c053d29409eba8701cb371ea2f9bd50641e0485b033552ad"
+  },
+  "ai2thor/ai2thorhab-uncompressed/assets/objects/FloorPlan1_physics-Drawer_814ccbab.glb": {
+    "output_sha256": "595cb1753e3862c4fa2edad05a9b4da124b73c9c773197df85ba268c6f17a877",
+    "source_sha256": "aac953b19aee6c44de7e9a27c8c5fe672a870155e533451d5f9ca307cd1922d7"
+  },
+  "ai2thor/ai2thorhab-uncompressed/assets/objects/FloorPlan1_physics-Drawer_8f754799.glb": {
+    "output_sha256": "98473387341ea85edf767a725866fe8a1e8929cb3cb0e6186f7f1e595c368826",
+    "source_sha256": "1b3225548e6ee49a6cc9fb9e0bc02e3af3f2d67e666d386168e7381f5eb70fed"
+  },
+  "ai2thor/ai2thorhab-uncompressed/assets/objects/FloorPlan1_physics-Drawer_b7714dd0.glb": {
+    "output_sha256": "7dfca35aaaeb2c96184d6580f521c2c67d37695c01f2e631cfeb5473796c6ffe",
+    "source_sha256": "6901c00d466d68f9183f6321b1cc723a70057a3e18a8d13ac153604a2bd45ee7"
+  },
+  "ai2thor/ai2thorhab-uncompressed/assets/objects/FloorPlan1_physics-Drawer_f0dcbe39.glb": {
+    "output_sha256": "897f13ad32d2f4170e350127f778f26cb475ac9567b67e5ff398f5896ac4e2f2",
+    "source_sha256": "cda96989bf699b9750ffd4d96b1cd60a08f9c0f6829e578efd4212c8a8a80c65"
+  },
+  "ai2thor/ai2thorhab-uncompressed/assets/objects/FloorPlan1_physics-Drawer_feba4efa.glb": {
+    "output_sha256": "02579351ceb56cc58983d03908c2bf1f595b2914f1620d33c3679a937a8b3c6a",
+    "source_sha256": "f52b23323b07da021af2b923563c55a0810968ee8e801094216a133b0c4d72f1"
+  },
+  "ai2thor/ai2thorhab-uncompressed/assets/objects/FloorPlan1_physics-Sink_41af8f72.glb": {
+    "materials": [
+      {
+        "alphaCutoff": 0.5,
+        "alphaMode": "OPAQUE",
+        "doubleSided": false,
+        "emissiveFactor": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "name": "Brushed stainless steel",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.72,
+            0.75,
+            0.78,
+            1
+          ],
+          "metallicFactor": 1.0,
+          "roughnessFactor": 0.24
+        }
+      }
+    ],
+    "output_sha256": "ecf120c7c9151f7704e35d34762c3757d150d1314f1a81224309d046e694330d",
+    "source_sha256": "a27197d73022c520f9767f41507bab15ad35f9823e9078df5fe2f87621986a83"
+  },
+  "ai2thor/ai2thorhab-uncompressed/assets/objects/FloorPlan1_physics-StandardCounterHeightWidth.glb": {
+    "output_sha256": "bdb619c39963a67854db7390753b5c1d68d9abab42726e74773c8716f861ef87",
+    "source_sha256": "8f84991bc8ac8d3f536e446105a48705d072fbd42414df06a2315af278f81119"
+  },
+  "ai2thor/ai2thorhab-uncompressed/assets/objects/FloorPlan1_physics-StandardIslandHeight.glb": {
+    "output_sha256": "98eb75d9b51f3ef82144956297072474cda5c06c83dbf53e9bdd2eb2a1d2c8cf",
+    "source_sha256": "a39d38d9694994cfd63c200b331b27c3f45a05bf0f6a2053008538807c547bba"
+  },
+  "ai2thor/ai2thorhab-uncompressed/assets/objects/FloorPlan1_physics-UpperCabinets.glb": {
+    "output_sha256": "64f38ae9b7ae9a380d2e7e2d6463532144476a8ce697354570b328a6c177517e",
+    "source_sha256": "68896bb1c76b56cc2cbd694ca0d178523ca1f90f46c092015c2c11512b614021"
+  },
+  "ai2thor/ai2thorhab-uncompressed/assets/objects/FloorPlan201_physics-FP201:Door.003.glb": {
+    "output_sha256": "f60a9ab7ad040f11e413dfc20173923bf8acf5c89595b7360e28c9ab6584d5ff",
+    "source_sha256": "b6f09c690e83469f48d79bae9ee6135aee92ceec75fa313f44fffec4b72daa83"
+  },
+  "ai2thor/ai2thorhab-uncompressed/assets/objects/FloorPlan201_physics-FP201:polySurface1.glb": {
+    "output_sha256": "023346cab41b145ecc1b9ac7ab980249079e44cbdbc4d61739f52d808224fec1",
+    "source_sha256": "c9ee90c88a41fab8fa54c6fac3d384c34fd61ae0e263e4703b6ba7870367bf21"
+  },
+  "ai2thor/ai2thorhab-uncompressed/assets/objects/FloorPlan201_physics-Painting_f64f7392.glb": {
+    "output_sha256": "a876801f26879bb0a43246ca4eb466505d9756b0ed4833cda8fabbfc970133ad",
+    "source_sha256": "7ae058bad9ddee5678c640d2ee9eb4dac883e102c7bc8634542a7c182f334e31"
+  },
+  "ai2thor/ai2thorhab-uncompressed/assets/objects/FloorPlan201_physics-Window_36f7a7a9.glb": {
+    "output_sha256": "d2c4b6b268b251ee9b843ee943fa7fcbf0cf6da033dfeeaf53945cca82430b78",
+    "source_sha256": "459ade2abc1add32f1070fc0c3c6ece38688cee5dc65cf8137422f03fcb24438"
+  },
+  "ai2thor/ai2thorhab-uncompressed/assets/objects/FloorPlan201_physics-Window_acd1d690.glb": {
+    "output_sha256": "8cd6e3e48af1bd5ae8bdb46e93c65560fc260b3518f5c0c84f45863c74e75af0",
+    "source_sha256": "71c2a18bd10c995af98ebc5f54c00e832e11be4a218b32ed21f8963efd9f67b5"
+  },
+  "ai2thor/ai2thorhab-uncompressed/assets/objects/FloorPlan301_physics-FP301:StandardDoor1.glb": {
+    "output_sha256": "63dbe35a7a3e42212bca1dd6af7e99827e81ea60a2afe04e4a0329488d8bd6e7",
+    "source_sha256": "7dec84ca6636f377e79774ef917735cff23e37debc61d88dadfa015978f26119"
+  },
+  "ai2thor/ai2thorhab-uncompressed/assets/objects/FloorPlan301_physics-Mirror_4bba8da8.glb": {
+    "output_sha256": "6f3b08279b3d5cdfb217ad5713506509c7b79d95b76d097fe5f27dd0d8958f5b",
+    "source_sha256": "977bde9249f8f08e9688e8e223af5b3876515783e0a3b7f4c043f800d78fcbcb"
+  },
+  "ai2thor/ai2thorhab-uncompressed/assets/objects/FloorPlan301_physics-Window_d3f8d7ce.glb": {
+    "output_sha256": "06022a034b0dbdf2eccbb1e1ccfe56eb45809ea5d2af7cf423f44c877f0aaf71",
+    "source_sha256": "833cf2a8ec8fe4a2e50568c7dd0ee9026a59ffa932aa84dc304d6a40caee0316"
+  },
+  "ai2thor/ai2thorhab-uncompressed/assets/objects/Kitchen_Faucet_1.glb": {
+    "materials": [
+      {
+        "alphaCutoff": 0.5,
+        "alphaMode": "OPAQUE",
+        "doubleSided": false,
+        "emissiveFactor": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "name": "Brushed stainless steel",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.72,
+            0.75,
+            0.78,
+            1
+          ],
+          "metallicFactor": 1.0,
+          "roughnessFactor": 0.24
+        }
+      }
+    ],
+    "output_sha256": "6170c83e6dd40e69e88b2fe0f40d23c87c2b2e1fb792fce1aa5da2db03032283",
+    "source_sha256": "0c29fde0ebe12ff6c30a3ce12789eafa2d12f5cc21f8ab8f6c9ed1b00bed0655"
+  },
+  "ai2thor/ai2thorhab-uncompressed/assets/objects/Shelving_Unit_001_1.glb": {
+    "output_sha256": "49bbbaa1b971c082f9fe9b5eedaa71c061cf33628aa76cf9e3000127af6065c6",
+    "source_sha256": "e94e2e273b43ca20b25012e6962b2b8602bc74ed545a74c13c58b8b1505055c1"
+  }
+}
