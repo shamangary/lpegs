@@ -1,5 +1,8 @@
-# lpegs
-Beyond Correspondence Cross-View Robot State Geometric Similarity from VGGT-Ω
+# Beyond Correspondence: Cross-View Robot State Geometric Similarity from VGGT-Ω
+
+[Tsun-Yi Yang](https://shamangary.github.io/) · [Ishan Khatri](https://ishan.khatri.io/) · [Michael Arthur Leopold Pearce](https://bayesianblog.com/about/) · [Jarrod Lewis Williams](https://uk.linkedin.com/in/jarrod-williams-6bb9761b8) · [Thomas J. Cashman](https://www.cantab.net/users/tom.cashman/)
+
+**[Paper (arXiv)](https://arxiv.org/abs/2612.03699) | [Project Page](https://shamangary.github.io/lpegs/) | [Model Weights](weights/) | [Ranking Example](#rank-the-example-gallery)**
 
 Rank images by cross-view robot state similarity. The included example uses one query and four candidates from our rendered warehouse simulation. The candidates share a camera viewpoint and show either the synchronized state or a state 5, 10, or 15 seconds later.
 
@@ -39,5 +42,3 @@ Each candidate shares one paired backbone pass with the query. The ranking avera
 ```
 
 For your own images, run `python rank.py --query my_query.jpg --gallery my_candidates/`. For a single pair, put one image in the gallery. The included learned heads live in `weights/`. Use `--weights DIR` to load a downloaded copy.
-
-[Paper](https://arxiv.org/abs/2612.03699) · [Project](https://shamangary.github.io/lpegs/)
