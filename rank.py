@@ -26,14 +26,20 @@ def rank(query, candidates, weights, device):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--query", type=Path, default=ROOT / "example/query.jpg")
-    parser.add_argument("--gallery", type=Path, default=ROOT / "example/gallery")
+    parser.add_argument("--example", choices=["warehouse", "droid", "rh20t"], default="warehouse")
+    parser.add_argument("--query", type=Path)
+    parser.add_argument("--gallery", type=Path)
     parser.add_argument("--weights", type=Path, default=ROOT / "weights")
     parser.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     args = parser.parse_args()
-    candidates = sorted(p for p in args.gallery.iterdir()
+    example = ROOT / "example"
+    if args.example != "warehouse":
+        example = example / args.example
+    query = args.query or example / ("query.png" if args.example == "droid" else "query.jpg")
+    gallery = args.gallery or example / "gallery"
+    candidates = sorted(p for p in gallery.iterdir()
                         if p.is_file() and p.suffix.lower() in {".jpg", ".jpeg", ".png"})
     if not candidates:
         parser.error("Gallery must contain JPEG or PNG images")
-    for candidate, score in rank(args.query, candidates, args.weights, args.device):
+    for candidate, score in rank(query, candidates, args.weights, args.device):
         print(f"{score:.6f}  {candidate.name}")

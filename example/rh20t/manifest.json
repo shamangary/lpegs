@@ -1,0 +1,9 @@
+{
+  "episode": "task_0062_user_0001_scene_0006_cfg_0001",
+  "files": {
+    "query.jpg": "images/cfg1/task_0062_user_0001_scene_0006_cfg_0001/cam_750612070853/000002.jpg",
+    "gallery/synchronized.jpg": "images/cfg1/task_0062_user_0001_scene_0006_cfg_0001/cam_039422060546/000006.jpg",
+    "gallery/time-offset.jpg": "images/cfg1/task_0062_user_0001_scene_0006_cfg_0001/cam_039422060546/000026.jpg",
+    "gallery/other-episode.jpg": "images/cfg1/task_0001_user_0014_scene_0006_cfg_0001/cam_819112070044/000147.jpg"
+  }
+}

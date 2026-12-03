@@ -13,13 +13,14 @@ class FrozenBackbone:
     def __init__(self, device, source=None, checkpoint=None):
         source = source or os.environ.get("LPEGS_VGGT_SOURCE")
         checkpoint = checkpoint or os.environ.get("LPEGS_VGGT_CHECKPOINT")
-        if not source or not checkpoint:
-            raise ValueError(
-                "Set LPEGS_VGGT_SOURCE and LPEGS_VGGT_CHECKPOINT to the local VGGT-Omega source and weights"
-            )
-        if not Path(source).is_dir() or not Path(checkpoint).is_file():
-            raise FileNotFoundError("VGGT-Omega source or checkpoint is missing")
-        sys.path.insert(0, str(Path(source).resolve()))
+        root = Path(__file__).resolve().parents[1]
+        checkpoint = checkpoint or root / "backbone/vggt_omega_1b_512.pt"
+        if not Path(checkpoint).is_file():
+            raise FileNotFoundError(f"Missing VGGT-Ω checkpoint at {checkpoint}. See the README setup instructions.")
+        if source:
+            if not Path(source).is_dir():
+                raise FileNotFoundError(f"Missing VGGT-Ω source directory: {source}")
+            sys.path.insert(0, str(Path(source).resolve()))
         from vggt_omega.models.vggt_omega import VGGTOmega
 
         self.device = torch.device(device)
