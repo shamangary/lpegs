@@ -111,6 +111,8 @@ Training and validation count labeled image pairs. A frame reused in several pai
 
 ## Multi-agent simulation demo
 
+[Try the interactive robot-arm and warehouse demo](https://shamangary.github.io/lpegs/#poster-demo).
+
 ![Warehouse and robot-arm examples in ranked order](example/ranking-preview.jpg)
 
 Run `python rank.py` for the warehouse example. To try the demo with standard Python alone, print its recorded scores with `python rank_simulation.py --reference`. The [eight simulation archives](example/simulations/) contain 2,352 four-candidate galleries across two scenes and four lighting conditions. Run `python rank_simulation.py --help` to select a scene, lighting condition, phase, or camera.
