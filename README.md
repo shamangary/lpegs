@@ -16,11 +16,21 @@ python infer.py
 
 For this pair the output is `ensemble  0.467588`. Similarity scores range from 0 to 1. Higher means the model judges the robot states more similar. VGGT-Ω processes the two images together once. By default, the three heads score those features and LPEGS returns their arithmetic mean.
 
-| What to score | Command |
-| --- | --- |
-| Your own two images, ensemble score | `python infer.py view_a.jpg view_b.jpg` |
-| The same images, ReLU head only | `python infer.py view_a.jpg view_b.jpg --head relu` |
-| The included pair, all three scores and their mean | `python infer.py --head all` |
+See each head’s score and the ensemble mean for the included pair:
+
+```sh
+python infer.py --head all
+```
+
+For your own images, replace the two paths below:
+
+```sh
+# Average all three heads
+python infer.py view_a.jpg view_b.jpg
+
+# Use only the ReLU head
+python infer.py view_a.jpg view_b.jpg --head relu
+```
 
 For single-head inference, choose `sigmoid`, `additive`, or `relu`. Only the selected head is loaded.
 
@@ -55,11 +65,20 @@ hf download facebook/VGGT-Omega vggt_omega_1b_512.pt --revision ba9db085d6b7349b
 
 Each row shows the query followed by candidates in descending ensemble score. For single-head ranking, add `--head sigmoid`, `--head additive`, or `--head relu` to the ranking command. These small galleries use three candidates from the first test query in each dataset. The full paper galleries have 100 candidates per query. In these examples the time-shifted frame ranks first for DROID, and the time-shifted frame ranks first for RH20T. Original recordings come from [DROID](https://droid-dataset.github.io/) and [RH20T](https://rh20t.github.io/).
 
-| Rank images from | Run |
-| --- | --- |
-| [DROID example](example/droid/) | `python rank.py --example droid` |
-| [RH20T example](example/rh20t/) | `python rank.py --example rh20t` |
-| Your own query and gallery | `python rank.py --query query.jpg --gallery candidates/` |
+Run either bundled gallery:
+
+```sh
+python rank.py --example droid
+python rank.py --example rh20t
+```
+
+Rank your own gallery:
+
+```sh
+python rank.py --query query.jpg --gallery candidates/
+```
+
+[Browse the DROID images](example/droid/) · [Browse the RH20T images](example/rh20t/)
 
 ## Paper datasets
 
