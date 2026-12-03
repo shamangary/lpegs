@@ -90,3 +90,14 @@ Training and validation count labeled image pairs. A frame reused in several pai
 ![Warehouse and robot-arm examples in ranked order](example/ranking-preview.jpg)
 
 Run `python rank.py` for the warehouse example. To try the demo with standard Python alone, print its recorded scores with `python rank_simulation.py --reference`. The [eight simulation archives](example/simulations/) contain 2,352 four-candidate galleries across two scenes and four lighting conditions. Run `python rank_simulation.py --help` to select a scene, lighting condition, phase, or camera.
+
+## BibTeX
+
+```bibtex
+@article{yang2026beyond,
+  title={Beyond Correspondence: Cross-View Robot State Geometric Similarity from VGGT-${\Omega}$},
+  author={Yang, Tsun-Yi and Khatri, Ishan and Pearce, Michael Arthur Leopold and Williams, Jarrod Lewis and Cashman, Thomas J.},
+  journal={arXiv preprint arXiv:2612.03699},
+  year={2026}
+}
+```
