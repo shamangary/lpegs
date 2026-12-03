@@ -6,6 +6,37 @@
 
 LPEGS ranks images by cross-view robot state similarity. The release includes the robot-arms and warehouse simulations from the multi-agent demo, with synchronized and time-shifted states viewed from different cameras.
 
+## Repository contents
+
+| Included in this repo | Where to find it |
+| --- | --- |
+| Inference code and three trained LPEGS heads (additive, sigmoid, ReLU) | [Python package](lpegs/) · [weights](weights/) |
+| Quick ranking example with one query, four candidate images, and reference scores | [Example files](example/) · [run on your own images](rank.py) |
+| Full multi-agent demo with rendered images, camera metadata, and recorded rankings | [Eight simulation archives](example/simulations/) · [select a gallery](rank_simulation.py) |
+
+The quick example is one gallery from the full demo. Across both scenes, 4 lighting settings × 6 query phases × 49 camera views give **2,352 galleries** in total. Each gallery has 4 candidates, for **9,408 scored pairs**. To recompute scores, download the frozen [VGGT-Ω backbone](https://huggingface.co/facebook/VGGT-Omega) and follow [Installation](#installation).
+
+## Paper datasets
+
+The following tables describe the data used in the paper. This GitHub release includes the simulation examples above. The source training and validation images, real-robot test galleries, and their split manifests are outside this release.
+
+**Source training and validation.** Counts are labeled image pairs.
+
+| Source | Training pairs | Validation pairs |
+| --- | ---: | ---: |
+| ManiSkill-GC | 40,000 | 8,000 |
+| CARLA | 10,000 | 2,000 |
+| Virtual KITTI 2 | 20,000 | 4,000 |
+| RoboLight | 40,000 | 8,000 |
+| **Total** | **110,000** | **22,000** |
+
+**Real-robot retrieval tests.** Each query is compared with 100 candidates. Images can appear in more than one pair.
+
+| Test gallery | Episodes | Images | Queries | Query–candidate pairs |
+| --- | ---: | ---: | ---: | ---: |
+| DROID | 130 | 3,900 | 1,300 | 130,000 |
+| RH20T | 140 | 4,060 | 1,260 | 126,000 |
+
 ## Rank the example gallery
 
 ![Warehouse and robot-arm query images beside four candidates ranked by LPEGS. The synchronized state ranks first in both scenes.](example/ranking-preview.jpg)
