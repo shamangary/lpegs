@@ -8,21 +8,31 @@ LPEGS ranks candidate images by how closely their robot state matches a query fr
 
 ## Quick start
 
-From the repository root, run the DROID example:
+Score two camera views of the same robot state with the included DROID example:
 
 ```sh
-python rank.py --example droid
+python infer.py
 ```
 
-**Default inference (`--head ensemble`).** For each query–candidate pair, VGGT-Ω runs once. The sigmoid, additive, and ReLU heads each score the same features. The ranking score is the arithmetic mean of their three output probabilities. The example rankings below use this mode.
+For this pair the output is `ensemble  0.467588`. Similarity scores range from 0 to 1. Higher means the model judges the robot states more similar. VGGT-Ω processes the two images together once. By default, the three heads score those features and LPEGS returns their arithmetic mean.
 
-**Single-head inference.** Add `--head sigmoid`, `--head additive`, or `--head relu` to load and score with just that head. For example:
+| What to score | Command |
+| --- | --- |
+| Your own two images, ensemble score | `python infer.py view_a.jpg view_b.jpg` |
+| The same images, ReLU head only | `python infer.py view_a.jpg view_b.jpg --head relu` |
+| The included pair, all three scores and their mean | `python infer.py --head all` |
 
-```sh
-python rank.py --example rh20t --head relu
+For single-head inference, choose `sigmoid`, `additive`, or `relu`. Only the selected head is loaded.
+
+**From Python**, create the scorer once and reuse it for more pairs:
+
+```python
+from lpegs.inference import PairScorer
+
+scorer = PairScorer(head="ensemble")
+score = scorer("example/droid/query.png", "example/droid/gallery/synchronized.png")
+print(score["ensemble"])
 ```
-
-The same flag works with your own gallery and with live simulation inference. Simulation playback (`--reference`) shows recorded ensemble scores.
 
 With a working VGGT-Ω environment, all you need is the backbone checkpoint at `backbone/vggt_omega_1b_512.pt`. The script loads the trained heads automatically. For a checkpoint elsewhere, set `LPEGS_VGGT_CHECKPOINT`. If you use an uninstalled VGGT-Ω checkout, set `LPEGS_VGGT_SOURCE` to its directory.
 
@@ -43,7 +53,7 @@ hf download facebook/VGGT-Omega vggt_omega_1b_512.pt --revision ba9db085d6b7349b
 
 ![DROID and RH20T queries alongside three candidates ordered by measured LPEGS score](example/real-robot-rankings.jpg)
 
-Each row shows the query followed by candidates in descending score. These small galleries use three candidates from the first test query in each dataset. The full paper galleries have 100 candidates per query. In these examples the time-shifted frame ranks first for DROID, and the time-shifted frame ranks first for RH20T. Original recordings come from [DROID](https://droid-dataset.github.io/) and [RH20T](https://rh20t.github.io/).
+Each row shows the query followed by candidates in descending ensemble score. For single-head ranking, add `--head sigmoid`, `--head additive`, or `--head relu` to the ranking command. These small galleries use three candidates from the first test query in each dataset. The full paper galleries have 100 candidates per query. In these examples the time-shifted frame ranks first for DROID, and the time-shifted frame ranks first for RH20T. Original recordings come from [DROID](https://droid-dataset.github.io/) and [RH20T](https://rh20t.github.io/).
 
 | Rank images from | Run |
 | --- | --- |

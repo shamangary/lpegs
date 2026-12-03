@@ -5,8 +5,7 @@ from pathlib import Path
 import torch
 
 from head_selection import HEADS, add_head_argument
-from lpegs.features import AspectImages
-from lpegs.model import load_model
+from lpegs.inference import PairScorer
 
 ROOT = Path(__file__).resolve().parent
 
@@ -15,16 +14,8 @@ ROOT = Path(__file__).resolve().parent
 def rank(query, candidates, weights, device, head="ensemble"):
     if head not in ("ensemble", *HEADS):
         raise ValueError(f"Unknown head: {head}")
-    names = HEADS if head == "ensemble" else (head,)
-    images = AspectImages(device)
-    images.gpu_resident = True
-    models = [load_model(weights / f"{name}.pt", device)
-              for name in names]
-    scores = []
-    for candidate in candidates:
-        features = images.get([query, candidate])
-        probabilities = [model(features)[0].sigmoid().item() for model in models]
-        scores.append((candidate, sum(probabilities) / len(models)))
+    scorer = PairScorer(head=head, weights=weights, device=device)
+    scores = [(candidate, scorer(query, candidate)[head]) for candidate in candidates]
     return sorted(scores, key=lambda row: -row[1])
 
 
