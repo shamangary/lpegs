@@ -39,10 +39,13 @@ With a working VGGT-Ω environment, all you need is the backbone checkpoint at `
 <details>
 <summary>First-time backbone setup</summary>
 
-Use Python 3.10+ and a PyTorch environment appropriate for your hardware (tested with torch 2.8 and torchvision 0.23). Install the backbone and download its checkpoint once. The download requires approved access to [VGGT-Ω on Hugging Face](https://huggingface.co/facebook/VGGT-Omega).
+Use Python 3.10+ and a PyTorch environment appropriate for your hardware (verified with torch 2.7 / torchvision 0.22 and torch 2.8 / torchvision 0.23). Run these commands from the LPEGS repository root. They use the pinned backbone source directly. The download requires approved access to [VGGT-Ω on Hugging Face](https://huggingface.co/facebook/VGGT-Omega).
 
 ```sh
-python -m pip install torchvision huggingface_hub 'vggt-omega @ git+https://github.com/facebookresearch/vggt-omega.git@39a0cb8af88554f15ddcb5354cd52bde588fa014'
+git clone https://github.com/facebookresearch/vggt-omega.git vggt-omega
+git -C vggt-omega checkout 39a0cb8af88554f15ddcb5354cd52bde588fa014
+python -m pip install -r vggt-omega/requirements.txt huggingface_hub
+export LPEGS_VGGT_SOURCE="$PWD/vggt-omega"
 hf auth login
 hf download facebook/VGGT-Omega vggt_omega_1b_512.pt --revision ba9db085d6b7349b738fa2e37d198bb4dd077954 --local-dir backbone
 ```
