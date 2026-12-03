@@ -2,7 +2,7 @@
 
 [Tsun-Yi Yang](https://shamangary.github.io/) · [Ishan Khatri](https://ishan.khatri.io/) · [Michael Arthur Leopold Pearce](https://bayesianblog.com/about/) · [Jarrod Lewis Williams](https://uk.linkedin.com/in/jarrod-williams-6bb9761b8) · [Thomas J. Cashman](https://www.cantab.net/users/tom.cashman/)
 
-**[Paper (arXiv)](https://arxiv.org/abs/2612.03699) | [Project Page](https://shamangary.github.io/lpegs/) | [Model Weights](weights/) | [Ranking Example](#rank-the-example-gallery)**
+**[Paper (arXiv)](https://arxiv.org/abs/2612.03699) | [Project Page](https://shamangary.github.io/lpegs/) | [Dataset (private preview)](https://huggingface.co/datasets/shamangary/lpegs) | [Model Weights](weights/) | [Ranking Example](#rank-the-example-gallery)**
 
 LPEGS ranks images by cross-view robot state similarity. The release includes the robot-arms and warehouse simulations from the multi-agent demo, with synchronized and time-shifted states viewed from different cameras.
 
@@ -18,7 +18,9 @@ The quick example is one gallery from the full demo. Across both scenes, 4 light
 
 ## Paper datasets
 
-The following tables describe the data used in the paper. This GitHub release includes the simulation examples above. The source training and validation images, real-robot test galleries, and their split manifests are outside this release.
+The [private Hugging Face dataset](https://huggingface.co/datasets/shamangary/lpegs) includes all four paper split manifests, example grids, and the complete ManiSkill-GC, CARLA/LAIA, Virtual KITTI 2, and DROID image sets. It hosts 4,002 of 4,060 RH20T frames and includes a recovery script for the other 58. The multi-agent simulation examples are in this repository.
+
+**RoboLight reconstruction is unfinished.** The train and validation pair lists and checksums are available. Reproducing the exact processed frames from the original recordings is still pending. [Current preparation instructions](#robolight-reconstruction--unfinished)
 
 **Source training and validation.** Counts are labeled image pairs.
 
@@ -30,7 +32,14 @@ The following tables describe the data used in the paper. This GitHub release in
 | RoboLight | 40,000 | 8,000 |
 | **Total** | **110,000** | **22,000** |
 
-### Prepare RoboLight locally
+**Real-robot retrieval tests.** Each query is compared with 100 candidates. Images can appear in more than one pair.
+
+| Test gallery | Episodes | Images | Queries | Query–candidate pairs |
+| --- | ---: | ---: | ---: | ---: |
+| DROID | 130 | 3,900 | 1,300 | 130,000 |
+| RH20T | 140 | 4,060 | 1,260 | 126,000 |
+
+### RoboLight reconstruction — unfinished
 
 The [private LPEGS dataset](https://huggingface.co/datasets/shamangary/lpegs) stores the pair manifests and image checksums. The [RoboLight authors](https://github.com/ShutongJIN/RoboLight) host the original captures at KTH. The preparation script downloads only the original PNGs referenced by the selected split, preserves their LPEGS paths, and checks each file against the paper dataset's SHA-256.
 
@@ -48,13 +57,6 @@ Use an authorized Hugging Face login while the dataset is private. Replace `vali
 | Validation | 3,209 | 7,549 |
 
 Every paper pair needs at least one processed frame. The manifests identify processed frames by cache key and checksum. Rebuilding them from raw recordings still requires the source-frame mapping and mixture recipes. An upstream-only run therefore exits with status 2 and zero complete pairs. If you have the original processed image tree, add `--cache-root /path/to/source` (the directory containing `data/robolight_v2_cache/`). If you have an original LPEGS split archive instead, use `python tools/restore_robolight_archives.py --help` to restore it into the output directory first. The preparation script writes `robolight-<split>.verified.jsonl` with the original labels, IDs and paths for each pair whose two images passed verification.
-
-**Real-robot retrieval tests.** Each query is compared with 100 candidates. Images can appear in more than one pair.
-
-| Test gallery | Episodes | Images | Queries | Query–candidate pairs |
-| --- | ---: | ---: | ---: | ---: |
-| DROID | 130 | 3,900 | 1,300 | 130,000 |
-| RH20T | 140 | 4,060 | 1,260 | 126,000 |
 
 ## Rank the example gallery
 
