@@ -137,9 +137,9 @@ Training and validation count labeled image pairs. A frame reused in several pai
 
 ## Cosmos3-Nano rollout
 
-[![Play the DROID recording and Cosmos3-Nano rollout side by side with their similarity curves](media/cosmos-score-progression.jpg)](media/cosmos-score-progression.mp4)
+[![Play the DROID recording and Cosmos3-Nano rollout side by side with their similarity curves](media/cosmos-score-progression.gif)](media/cosmos-score-progression.mp4?raw=1)
 
-[Play the video (3.3 seconds)](media/cosmos-score-progression.mp4). The left panel shows the DROID recording and the right panel shows the Cosmos3-Nano rollout conditioned on the first five frames. Both play all 50 frames at the source rate of 15 fps. The cursor follows the displayed frame.
+[Play the video (3.3 seconds)](media/cosmos-score-progression.mp4?raw=1). The left panel shows the DROID recording and the right panel shows the Cosmos3-Nano rollout conditioned on the first five frames. Both play all 50 frames at the source rate of 15 fps. The cursor follows the displayed frame.
 
 ## Multi-agent simulation demo
 
