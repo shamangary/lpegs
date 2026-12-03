@@ -8,31 +8,21 @@ LPEGS ranks candidate images by how closely their robot state matches a query fr
 
 ## Quick start
 
-Score two camera views of the same robot state with the included DROID example:
+These DROID images show the same robot state from two cameras. The query is on the left and the synchronized second view is on the right.
+
+<img src="example/droid/query.png" alt="DROID query from the first camera" width="48%"> <img src="example/droid/gallery/synchronized.png" alt="Synchronized DROID frame from the second camera" width="48%">
+
+From the repository root, score the pictured pair:
 
 ```sh
-python infer.py
+python infer.py example/droid/query.png example/droid/gallery/synchronized.png
 ```
 
-For this pair the output is `ensemble  0.467588`. Similarity scores range from 0 to 1. Higher means the model judges the robot states more similar. VGGT-Ω processes the two images together once. By default, the three heads score those features and LPEGS returns their arithmetic mean.
-
-See each head’s score and the ensemble mean for the included pair:
-
-```sh
-python infer.py --head all
+```text
+ensemble  0.467588
 ```
 
-For your own images, replace the two paths below:
-
-```sh
-# Average all three heads
-python infer.py view_a.jpg view_b.jpg
-
-# Use only the ReLU head
-python infer.py view_a.jpg view_b.jpg --head relu
-```
-
-For single-head inference, choose `sigmoid`, `additive`, or `relu`. Only the selected head is loaded.
+VGGT-Ω processes the pair once. The default score averages the three heads and ranges from 0 to 1. Higher scores indicate more similar robot states. Append `--head all` to see each head’s score and the mean, or select one head with `--head sigmoid`, `--head additive`, or `--head relu`. To score your own pair, replace the two image paths.
 
 **From Python**, create the scorer once and reuse it for more pairs:
 
