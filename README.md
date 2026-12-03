@@ -2,7 +2,7 @@
 
 [Tsun-Yi Yang](https://shamangary.github.io/) · [Ishan Khatri](https://ishan.khatri.io/) · [Michael Arthur Leopold Pearce](https://bayesianblog.com/about/) · [Jarrod Lewis Williams](https://uk.linkedin.com/in/jarrod-williams-6bb9761b8) · [Thomas J. Cashman](https://www.cantab.net/users/tom.cashman/)
 
-**[Paper (arXiv)](https://arxiv.org/abs/2612.03699) | [Project Page](https://shamangary.github.io/lpegs/) | [Dataset (private preview)](https://huggingface.co/datasets/shamangary/lpegs) | [Model Weights](weights/) | [Ranking examples](#real-robot-ranking-examples)**
+**[Paper (arXiv)](https://arxiv.org/abs/2612.03699) | [Project Page](https://shamangary.github.io/lpegs/) | [Dataset](https://huggingface.co/datasets/shamangary/lpegs) | [Model Weights](weights/) | [Ranking examples](#real-robot-ranking-examples)**
 
 LPEGS ranks candidate images by how closely their robot state matches a query from another camera. It uses frozen VGGT-Ω with the [trained LPEGS heads](weights/).
 
@@ -89,7 +89,7 @@ Training and validation count labeled image pairs. A frame reused in several pai
 | DROID | 130 | 3,900 | 1,300 | 130,000 |
 | RH20T | 140 | 4,060 | 1,260 | 126,000 |
 
-[Hugging Face dataset and download instructions](https://huggingface.co/datasets/shamangary/lpegs) (private preview). All split manifests are included. The dataset hosts the prepared ManiSkill-GC, CARLA / LAIA, Virtual KITTI 2 and DROID images. For RoboLight, use the [raw-frame and illumination-mixture preparation guide](tools/robolight.md). The RH20T test archive contains 4,002 of 4,060 frames. The [RH20T recovery script and instructions](data_recipes/README.md#prepare-test-images) restore the remaining 58 from authorized native videos.
+[Hugging Face dataset and download instructions](https://huggingface.co/datasets/shamangary/lpegs). All split manifests are included. The dataset hosts the prepared ManiSkill-GC, CARLA / LAIA, Virtual KITTI 2 and DROID images. For RoboLight, use the [raw-frame and illumination-mixture preparation guide](tools/robolight.md). The RH20T test archive contains 4,002 of 4,060 frames. The [RH20T recovery script and instructions](data_recipes/README.md#prepare-test-images) restore the remaining 58 from authorized native videos.
 
 <details>
 <summary>See example grids for all four splits</summary>
