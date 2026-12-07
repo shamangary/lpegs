@@ -15,14 +15,14 @@ These DROID images show the same robot state from two cameras. The query is on t
 From the repository root, score the pictured pair:
 
 ```sh
-python infer.py example/droid/query.png example/droid/gallery/synchronized.png
+python infer.py example/droid/query.png example/droid/gallery/synchronized.png --head ensemble
 ```
 
 ```text
 ensemble  0.467588
 ```
 
-VGGT-Ω processes the pair once. The default score averages the three heads and ranges from 0 to 1. Higher scores indicate more similar robot states. Append `--head all` to see each head’s score and the mean, or select one head with `--head sigmoid`, `--head additive`, or `--head relu`. To score your own pair, replace the two image paths.
+VGGT-Ω processes the pair once. The ensemble is the default in both the CLI and Python. It averages the three head scores and returns a value from 0 to 1. Higher scores indicate more similar robot states. To score your own pair, replace the two image paths.
 
 **From Python**, create the scorer once and reuse it for more pairs:
 
