@@ -22,7 +22,7 @@ python infer.py example/droid/query.png example/droid/gallery/synchronized.png -
 ensemble  0.467588
 ```
 
-VGGT-Ω processes the pair once. The ensemble is the default in both the CLI and Python. It averages the three head scores and returns a value from 0 to 1. Higher scores indicate more similar robot states. To score your own pair, replace the two image paths.
+VGGT-Ω processes the pair once. Scores range from 0 to 1. Higher scores indicate more similar robot states. To score your own pair, replace the two image paths.
 
 **From Python**, create the scorer once and reuse it for more pairs:
 
@@ -33,6 +33,16 @@ scorer = PairScorer(head="ensemble")
 score = scorer("example/droid/query.png", "example/droid/gallery/synchronized.png")
 print(score["ensemble"])
 ```
+
+Both `infer.py --head` and `PairScorer(head=...)` accept the options below. The CLI prints one line per score with its name and value to six decimal places. Calling the Python scorer returns a dictionary mapping the same names to floats.
+
+| Head option | Output names | What you get |
+| --- | --- | --- |
+| `ensemble` (default) | `ensemble` | One score, the arithmetic mean of the three head scores. |
+| `all` | `sigmoid`, `additive`, `relu`, `ensemble` | Four scores, one per head followed by their mean. |
+| `sigmoid` | `sigmoid` | Only the sigmoid head’s score. |
+| `additive` | `additive` | Only the additive head’s score. |
+| `relu` | `relu` | Only the ReLU head’s score. |
 
 With a working VGGT-Ω environment, all you need is the backbone checkpoint at `backbone/vggt_omega_1b_512.pt`. The script loads the trained heads automatically. For a checkpoint elsewhere, set `LPEGS_VGGT_CHECKPOINT`. If you use an uninstalled VGGT-Ω checkout, set `LPEGS_VGGT_SOURCE` to its directory.
 
